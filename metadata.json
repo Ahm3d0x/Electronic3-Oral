@@ -1,0 +1,6 @@
+{
+  "name": "Op-Amp Lab MCQ Prep",
+  "description": "Interactive MCQ exam preparation platform for Electronics Laboratory Op-Amp Labs 1, 2, 3, and LTspice Simulations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
