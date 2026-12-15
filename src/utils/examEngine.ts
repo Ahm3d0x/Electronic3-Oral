@@ -71,11 +71,27 @@ export function filterQuestions(
     answers: Record<number, OptionLetter>;
     bookmarks: number[];
     shuffledOrder: number[] | null;
+    retryQueueIds?: number[] | null;
   }
 ): McqQuestion[] {
-  const { labFilter, statusFilter, searchQuery, answers, bookmarks, shuffledOrder } = options;
+  const {
+    labFilter,
+    statusFilter,
+    searchQuery,
+    answers,
+    bookmarks,
+    shuffledOrder,
+    retryQueueIds = null,
+  } = options;
   const bookmarkSet = new Set(bookmarks);
   const query = searchQuery.trim().toLowerCase();
+
+  // If user is in a focused "Re-solve Missed" drill, show exactly that snapshotted queue
+  if (retryQueueIds && retryQueueIds.length > 0) {
+    return retryQueueIds
+      .map((id) => MCQ_BY_ID[id])
+      .filter((q): q is McqQuestion => Boolean(q));
+  }
 
   let ordered = allQuestions;
   if (shuffledOrder && shuffledOrder.length === allQuestions.length) {
@@ -102,6 +118,44 @@ export function filterQuestions(
 
     return true;
   });
+}
+
+export function getIncorrectQuestionIds(
+  questions: McqQuestion[],
+  answers: Record<number, OptionLetter>
+): number[] {
+  return questions
+    .filter((q) => {
+      const ans = answers[q.id];
+      return ans !== undefined && ans !== q.correct;
+    })
+    .map((q) => q.id);
+}
+
+export function clearAnswersForIds(
+  answers: Record<number, OptionLetter>,
+  idsToClear: number[]
+): Record<number, OptionLetter> {
+  const next = { ...answers };
+  for (const id of idsToClear) {
+    delete next[id];
+  }
+  return next;
+}
+
+export function findNextUnansweredIndex(
+  questions: McqQuestion[],
+  answers: Record<number, OptionLetter>,
+  fromIndex: number
+): number {
+  if (questions.length === 0) return -1;
+  for (let offset = 1; offset <= questions.length; offset++) {
+    const idx = (fromIndex + offset) % questions.length;
+    if (answers[questions[idx].id] === undefined) {
+      return idx;
+    }
+  }
+  return -1;
 }
 
 export function shuffleIds(ids: number[], rng: () => number = Math.random): number[] {

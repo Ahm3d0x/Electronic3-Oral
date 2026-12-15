@@ -3,9 +3,12 @@ import assert from 'node:assert/strict';
 import { MCQS, MCQ_BY_ID, LAB_CATEGORIES } from '../data/mcqs';
 import { MOCK_EXAMS } from '../data/mockExams';
 import {
+  clearAnswersForIds,
   computePracticeStats,
   filterQuestions,
+  findNextUnansweredIndex,
   formatTimer,
+  getIncorrectQuestionIds,
   gradeMockExam,
   shuffleIds,
 } from './examEngine';
@@ -178,4 +181,37 @@ test('Practice stats, filtering, shuffle, timer formatting, and exam grading wor
   assert.equal(graded.answeredCount, 10);
   assert.equal(graded.unansweredCount, 10);
   assert.equal(graded.labBreakdown.length, 4);
+});
+
+test('Retry missed queue clears only wrong answers while preserving correct ones and finds next unanswered', () => {
+  const answers: Record<number, OptionLetter> = {
+    1: MCQS[0].correct === 'A' ? 'B' : 'A', // wrong (Q1)
+    2: MCQS[1].correct, // correct (Q2)
+    3: MCQS[2].correct === 'A' ? 'B' : 'A', // wrong (Q3)
+  };
+
+  const wrongIds = getIncorrectQuestionIds(MCQS, answers);
+  assert.deepEqual(wrongIds, [1, 3]);
+
+  const cleared = clearAnswersForIds(answers, wrongIds);
+  assert.equal(cleared[1], undefined);
+  assert.equal(cleared[2], MCQS[1].correct);
+  assert.equal(cleared[3], undefined);
+
+  const retryQuestions = filterQuestions(MCQS, {
+    labFilter: 'All',
+    statusFilter: 'all',
+    searchQuery: '',
+    answers: cleared,
+    bookmarks: [],
+    shuffledOrder: null,
+    retryQueueIds: wrongIds,
+  });
+  assert.deepEqual(
+    retryQuestions.map((q) => q.id),
+    [1, 3]
+  );
+
+  const nextIdx = findNextUnansweredIndex(MCQS, answers, 0);
+  assert.equal(nextIdx, 3); // index 3 is Q4 (first unanswered after Q1..Q3)
 });

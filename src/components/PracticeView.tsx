@@ -1,16 +1,20 @@
 import React, { useEffect, useState } from 'react';
 import {
+  AlertCircle,
   Bookmark,
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
+  LayoutGrid,
   Lightbulb,
   RotateCcw,
+  SkipForward,
   SlidersHorizontal,
+  X,
   XCircle,
 } from 'lucide-react';
 import { LabFilter, McqQuestion, OptionLetter, StatusFilter } from '../types/mcq';
-import { PracticeStats } from '../utils/examEngine';
+import { findNextUnansweredIndex, PracticeStats } from '../utils/examEngine';
 import { MathText } from './MathText';
 
 interface PracticeViewProps {
@@ -23,12 +27,16 @@ interface PracticeViewProps {
   statusFilter: StatusFilter;
   searchQuery: string;
   isShuffled: boolean;
+  isRetrySession: boolean;
   onSelectAnswer: (questionId: number, letter: OptionLetter) => void;
   onToggleBookmark: (questionId: number) => void;
   onChangeIndex: (index: number) => void;
   onOpenFilters: () => void;
   onClearFilters: () => void;
   onRetrySingleQuestion: (questionId: number) => void;
+  onToggleIncorrectFilter: () => void;
+  onStartRetryMissed: () => void;
+  onExitRetrySession: () => void;
 }
 
 const OPTION_LETTERS: OptionLetter[] = ['A', 'B', 'C', 'D'];
@@ -43,14 +51,19 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
   statusFilter,
   searchQuery,
   isShuffled,
+  isRetrySession,
   onSelectAnswer,
   onToggleBookmark,
   onChangeIndex,
   onOpenFilters,
   onClearFilters,
   onRetrySingleQuestion,
+  onToggleIncorrectFilter,
+  onStartRetryMissed,
+  onExitRetrySession,
 }) => {
   const [showCorrectTakeaway, setShowCorrectTakeaway] = useState(false);
+  const [gridOpen, setGridOpen] = useState(false);
 
   const safeIndex = questions.length > 0 ? Math.min(Math.max(0, currentIndex), questions.length - 1) : 0;
   const currentQuestion = questions[safeIndex] ?? null;
@@ -128,7 +141,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
           <h2 className="text-base font-semibold text-[#1E293B]">No questions match your current filter</h2>
           <p className="mt-1.5 text-sm text-[#475569]">
             {statusFilter === 'incorrect'
-              ? 'Great work — you have no incorrect answers to retry right now.'
+              ? 'Great work — you have no incorrect answers to review right now.'
               : statusFilter === 'bookmarked'
               ? 'You have not bookmarked any questions yet.'
               : 'Try adjusting your search query or switching back to all labs.'}
@@ -150,12 +163,18 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
   const isCorrect = isLocked && selectedAnswer === currentQuestion.correct;
   const isWrong = isLocked && selectedAnswer !== currentQuestion.correct;
   const isBookmarked = bookmarks.includes(currentQuestion.id);
+  const bookmarkSet = new Set(bookmarks);
+  const nextUnansweredIdx = findNextUnansweredIndex(questions, answers, safeIndex);
+
+  const retrySolvedCount = isRetrySession
+    ? questions.filter((q) => answers[q.id] === q.correct).length
+    : 0;
 
   return (
-    <div className="mx-auto flex w-full max-w-3xl flex-col px-3 sm:px-6 pt-2.5 pb-2">
-      {/* Compact Single-Line Status & Filter Strip */}
+    <div className="mx-auto flex w-full max-w-3xl flex-col px-3 sm:px-6 pt-2 pb-2">
+      {/* Compact Single-Line Status & Quick Actions Strip */}
       <div className="flex items-center justify-between gap-2 pb-2">
-        <div className="flex items-center gap-1.5 sm:gap-2.5 text-xs text-[#475569] min-w-0 truncate">
+        <div className="flex items-center gap-1.5 sm:gap-2 text-xs text-[#475569] min-w-0 truncate">
           <span className="font-mono font-semibold text-[#1E293B] tabular-nums whitespace-nowrap">
             {safeIndex + 1} / {questions.length}
           </span>
@@ -170,6 +189,23 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
         </div>
 
         <div className="flex items-center gap-1.5 shrink-0">
+          {/* One-Tap Missed Questions Review Toggle */}
+          {!isRetrySession && stats.incorrect > 0 && (
+            <button
+              type="button"
+              onClick={onToggleIncorrectFilter}
+              aria-pressed={statusFilter === 'incorrect'}
+              className={`min-h-[36px] inline-flex items-center gap-1 rounded-lg border px-2 sm:px-2.5 py-1 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
+                statusFilter === 'incorrect'
+                  ? 'border-[#E11D48] bg-[#FFF1F2] text-[#BE123C]'
+                  : 'border-[#FECDD3] bg-white text-[#E11D48] hover:bg-[#FFF1F2]'
+              }`}
+            >
+              <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <span className="font-mono tabular-nums">Wrong ({stats.incorrect})</span>
+            </button>
+          )}
+
           <button
             type="button"
             onClick={() => onToggleBookmark(currentQuestion.id)}
@@ -187,7 +223,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
           <button
             type="button"
             onClick={onOpenFilters}
-            className={`min-h-[36px] inline-flex items-center gap-1.5 rounded-lg border px-2.5 sm:px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
+            className={`min-h-[36px] inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
               activeFilterCount > 0
                 ? 'border-[#0F766E] bg-[#F0FDFA] text-[#0F766E]'
                 : 'border-[#E6E2D8] bg-white text-[#1E293B] hover:border-[#0F766E] hover:bg-[#F0FDFA]'
@@ -198,6 +234,48 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
           </button>
         </div>
       </div>
+
+      {/* Contextual Bar when Reviewing Wrong Questions or Re-Solving Missed */}
+      {statusFilter === 'incorrect' && !isRetrySession && stats.incorrect > 0 && (
+        <div className="mb-2 flex items-center justify-between gap-2 rounded-lg border border-[#FECDD3] bg-[#FFF1F2] px-3 py-2 text-xs">
+          <span className="font-medium text-[#9F1239] truncate">
+            Reviewing {questions.length} missed {questions.length === 1 ? 'question' : 'questions'}
+          </span>
+          <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={onStartRetryMissed}
+              className="inline-flex items-center gap-1 rounded-md bg-[#E11D48] px-2.5 py-1 text-xs font-semibold text-white hover:bg-[#BE123C] transition-colors whitespace-nowrap"
+            >
+              <RotateCcw className="h-3 w-3" aria-hidden="true" />
+              <span>Re-solve Missed ({stats.incorrect})</span>
+            </button>
+            <button
+              type="button"
+              onClick={onToggleIncorrectFilter}
+              aria-label="Exit wrong review mode"
+              className="text-[#9F1239] hover:text-[#881337] p-0.5"
+            >
+              <X className="h-3.5 w-3.5" aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+      )}
+
+      {isRetrySession && (
+        <div className="mb-2 flex items-center justify-between gap-2 rounded-lg border border-[#99F6E4] bg-[#F0FDFA] px-3 py-2 text-xs">
+          <span className="font-medium text-[#0F766E] truncate tabular-nums">
+            Re-solve Missed Drill · {retrySolvedCount}/{questions.length} fixed
+          </span>
+          <button
+            type="button"
+            onClick={onExitRetrySession}
+            className="inline-flex items-center gap-1 rounded-md border border-[#0F766E]/30 bg-white px-2.5 py-1 text-xs font-semibold text-[#0F766E] hover:bg-[#CCFBF1]/40 transition-colors whitespace-nowrap shrink-0"
+          >
+            <span>Back to All 150</span>
+          </button>
+        </div>
+      )}
 
       {/* Main Question Card */}
       <article className="rounded-xl border border-[#E6E2D8] bg-white p-3.5 sm:p-6 shadow-[0_1px_3px_rgba(30,41,59,0.05)]">
@@ -249,7 +327,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                 disabled={isLocked}
                 onClick={() => onSelectAnswer(currentQuestion.id, letter)}
                 aria-label={`Option ${letter}: ${optionText}`}
-                className={`w-full min-h-[44px] flex items-start gap-2.5 sm:gap-3 rounded-lg border px-3 py-2.5 sm:px-3.5 sm:py-3 text-left transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E] ${stateClass}`}
+                className={`w-full min-h-[44px] flex items-start gap-2.5 sm:gap-3 rounded-lg border px-3 py-2 sm:px-3.5 sm:py-3 text-left transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E] ${stateClass}`}
               >
                 <span
                   className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md border font-mono text-xs font-semibold transition-colors ${badgeClass}`}
@@ -298,18 +376,16 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                 )}
               </div>
             </div>
-            {statusFilter === 'incorrect' && (
-              <div className="mt-2 flex justify-end">
-                <button
-                  type="button"
-                  onClick={() => onRetrySingleQuestion(currentQuestion.id)}
-                  className="inline-flex items-center gap-1 rounded-md border border-[#F59E0B]/60 bg-white px-2.5 py-1 text-xs font-medium text-[#92400E] hover:bg-[#FEF3C7] transition-colors"
-                >
-                  <RotateCcw className="h-3 w-3" aria-hidden="true" />
-                  <span>Try Again</span>
-                </button>
-              </div>
-            )}
+            <div className="mt-2 flex justify-end">
+              <button
+                type="button"
+                onClick={() => onRetrySingleQuestion(currentQuestion.id)}
+                className="inline-flex items-center gap-1 rounded-md border border-[#F59E0B]/60 bg-white px-2.5 py-1 text-xs font-medium text-[#92400E] hover:bg-[#FEF3C7] transition-colors"
+              >
+                <RotateCcw className="h-3 w-3" aria-hidden="true" />
+                <span>Re-solve This Question</span>
+              </button>
+            </div>
           </div>
         )}
 
@@ -342,43 +418,152 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
         )}
       </article>
 
-      {/* Compact Prev / Next Controls */}
-      <div className="mt-2.5 flex items-center justify-between gap-2">
+      {/* Prev / Jump-to-Question Grid Toggle / Next Bar */}
+      <div className="mt-2.5 flex items-center justify-between gap-2 rounded-xl border border-[#E6E2D8] bg-white px-2.5 py-2 shadow-[0_1px_2px_rgba(30,41,59,0.04)]">
         <button
           type="button"
           disabled={safeIndex === 0}
           onClick={() => onChangeIndex(safeIndex - 1)}
-          className="min-h-[44px] inline-flex items-center justify-center gap-1.5 rounded-lg border border-[#E6E2D8] bg-white px-4 py-2 text-sm font-medium text-[#1E293B] hover:border-[#0F766E] hover:bg-[#F0FDFA] disabled:opacity-40 disabled:pointer-events-none transition-colors whitespace-nowrap"
+          className="min-h-[40px] inline-flex items-center justify-center gap-1 rounded-lg border border-[#E6E2D8] bg-white px-3 sm:px-4 py-1.5 text-sm font-medium text-[#1E293B] hover:border-[#0F766E] hover:bg-[#F0FDFA] disabled:opacity-40 disabled:pointer-events-none transition-colors whitespace-nowrap"
         >
           <ChevronLeft className="h-4 w-4" aria-hidden="true" />
-          <span>Previous</span>
+          <span>Prev</span>
         </button>
 
-        {isWrong && statusFilter !== 'incorrect' ? (
-          <button
-            type="button"
-            onClick={() => onRetrySingleQuestion(currentQuestion.id)}
-            className="min-h-[40px] inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium text-[#475569] hover:text-[#0F766E] transition-colors whitespace-nowrap"
-          >
-            <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Retry Q</span>
-          </button>
-        ) : (
-          <span className="hidden sm:inline text-xs text-[#64748B]">
-            Keys: <span className="font-mono">A–D</span> to answer · <span className="font-mono">← →</span> to navigate
+        <button
+          type="button"
+          onClick={() => setGridOpen((prev) => !prev)}
+          aria-expanded={gridOpen}
+          aria-controls="practice-question-grid"
+          className={`min-h-[40px] inline-flex items-center justify-center gap-2 rounded-lg border px-3 sm:px-4 py-1.5 font-mono text-xs sm:text-sm font-medium tabular-nums transition-colors whitespace-nowrap ${
+            gridOpen
+              ? 'border-[#0F766E] bg-[#F0FDFA] text-[#0F766E]'
+              : 'border-[#E6E2D8] bg-[#FAF8F5] text-[#1E293B] hover:border-[#0F766E] hover:bg-[#F0FDFA]'
+          }`}
+        >
+          <LayoutGrid className="h-4 w-4 text-[#0F766E]" aria-hidden="true" />
+          <span>
+            {safeIndex + 1} / {questions.length}
           </span>
-        )}
+        </button>
 
         <button
           type="button"
           disabled={safeIndex >= questions.length - 1}
           onClick={() => onChangeIndex(safeIndex + 1)}
-          className="min-h-[44px] inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#0F766E] px-5 py-2 text-sm font-medium text-white hover:bg-[#115E59] disabled:opacity-40 disabled:pointer-events-none transition-colors whitespace-nowrap"
+          className="min-h-[40px] inline-flex items-center justify-center gap-1 rounded-lg bg-[#0F766E] px-4 sm:px-5 py-1.5 text-sm font-medium text-white hover:bg-[#115E59] disabled:opacity-40 disabled:pointer-events-none transition-colors whitespace-nowrap"
         >
           <span>Next</span>
           <ChevronRight className="h-4 w-4" aria-hidden="true" />
         </button>
       </div>
+
+      {/* Expandable Numbered Question Grid ("Jump to Question") */}
+      {gridOpen && (
+        <section
+          id="practice-question-grid"
+          aria-label="Jump to Question"
+          className="mt-2.5 rounded-xl border border-[#E6E2D8] bg-white p-3.5 sm:p-4 shadow-[0_1px_3px_rgba(30,41,59,0.05)]"
+        >
+          <div className="flex items-center justify-between gap-2 pb-2.5">
+            <h2 className="text-sm font-semibold text-[#1E293B]">Jump to Question</h2>
+            <div className="flex items-center gap-2">
+              {nextUnansweredIdx !== -1 && (
+                <button
+                  type="button"
+                  onClick={() => onChangeIndex(nextUnansweredIdx)}
+                  className="inline-flex items-center gap-1 rounded-md border border-[#E6E2D8] bg-[#FAF8F5] px-2 py-1 text-[11px] font-medium text-[#1E293B] hover:border-[#0F766E] hover:text-[#0F766E] transition-colors whitespace-nowrap"
+                >
+                  <SkipForward className="h-3 w-3" aria-hidden="true" />
+                  <span>Next Unanswered</span>
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() => setGridOpen(false)}
+                className="text-xs font-semibold text-[#0F766E] hover:underline px-1 py-0.5"
+              >
+                Close
+              </button>
+            </div>
+          </div>
+
+          {/* Quick Missed-Questions Actions & Color Legend */}
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 mb-2.5 border-b border-[#F1EDE4] text-[11px] text-[#475569]">
+            <div className="flex items-center gap-3">
+              <span className="inline-flex items-center gap-1">
+                <span className="h-2.5 w-2.5 rounded-xs bg-[#ECFDF5] border border-[#059669]" aria-hidden="true" />
+                Correct
+              </span>
+              <span className="inline-flex items-center gap-1">
+                <span className="h-2.5 w-2.5 rounded-xs bg-[#FFF1F2] border border-[#E11D48]" aria-hidden="true" />
+                Wrong
+              </span>
+              <span className="inline-flex items-center gap-1">
+                <span className="h-2.5 w-2.5 rounded-xs bg-white border border-[#E6E2D8]" aria-hidden="true" />
+                Unanswered
+              </span>
+            </div>
+
+            {stats.incorrect > 0 && !isRetrySession && (
+              <button
+                type="button"
+                onClick={() => {
+                  onStartRetryMissed();
+                  setGridOpen(false);
+                }}
+                className="inline-flex items-center gap-1 font-semibold text-[#E11D48] hover:underline whitespace-nowrap"
+              >
+                <RotateCcw className="h-3 w-3" aria-hidden="true" />
+                <span>Re-solve {stats.incorrect} Missed Fresh</span>
+              </button>
+            )}
+          </div>
+
+          {/* Scrollable Numbered Grid */}
+          <div className="grid grid-cols-7 sm:grid-cols-10 gap-1.5 max-h-56 overflow-y-auto pr-1">
+            {questions.map((q, idx) => {
+              const ans = answers[q.id];
+              const isCurrent = idx === safeIndex;
+              const tileCorrect = ans !== undefined && ans === q.correct;
+              const tileWrong = ans !== undefined && ans !== q.correct;
+              const tileBookmarked = bookmarkSet.has(q.id);
+
+              let tileClass = 'border-[#E6E2D8] bg-white text-[#475569] hover:border-[#0F766E]/60 hover:bg-[#F0FDFA]/50';
+              if (isCurrent) {
+                tileClass = 'border-[#0F766E] bg-[#0F766E] text-white font-semibold';
+              } else if (tileCorrect) {
+                tileClass = 'border-[#6EE7B7] bg-[#ECFDF5] text-[#059669] font-medium hover:border-[#059669]';
+              } else if (tileWrong) {
+                tileClass = 'border-[#FDA4AF] bg-[#FFF1F2] text-[#E11D48] font-medium hover:border-[#E11D48]';
+              }
+
+              return (
+                <button
+                  key={q.id}
+                  type="button"
+                  onClick={() => onChangeIndex(idx)}
+                  aria-label={`Jump to question ${idx + 1}${
+                    tileCorrect ? ', correct' : tileWrong ? ', incorrect' : ', unanswered'
+                  }${tileBookmarked ? ', bookmarked' : ''}`}
+                  aria-current={isCurrent ? 'step' : undefined}
+                  className={`relative h-9 rounded-lg border font-mono text-xs tabular-nums transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E] ${tileClass}`}
+                >
+                  {idx + 1}
+                  {tileBookmarked && (
+                    <span
+                      className={`absolute top-1 right-1 h-1.5 w-1.5 rounded-full ${
+                        isCurrent ? 'bg-[#FDE68A]' : 'bg-[#F59E0B]'
+                      }`}
+                      aria-hidden="true"
+                    />
+                  )}
+                </button>
+              );
+            })}
+          </div>
+        </section>
+      )}
     </div>
   );
 };

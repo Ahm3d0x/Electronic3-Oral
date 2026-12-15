@@ -44,6 +44,7 @@ export interface PracticeState {
   statusFilter: StatusFilter;
   searchQuery: string;
   shuffledOrder: number[] | null;
+  retryQueueIds: number[] | null;
 }
 
 export interface MockExamAttempt {

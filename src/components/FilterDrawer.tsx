@@ -16,6 +16,7 @@ interface FilterDrawerProps {
   isShuffled: boolean;
   onToggleShuffle: () => void;
   onRequestReset: () => void;
+  onStartRetryMissed: () => void;
   stats: PracticeStats;
   bookmarkCount: number;
   filteredCount: number;
@@ -24,7 +25,7 @@ interface FilterDrawerProps {
 const STATUS_OPTIONS: { value: StatusFilter; label: string }[] = [
   { value: 'all', label: 'All Questions' },
   { value: 'unanswered', label: 'Unanswered' },
-  { value: 'incorrect', label: 'Retry Incorrect Only' },
+  { value: 'incorrect', label: 'Review Incorrect Only' },
   { value: 'correct', label: 'Correct' },
   { value: 'bookmarked', label: 'Bookmarked' },
 ];
@@ -41,6 +42,7 @@ export const FilterDrawer: React.FC<FilterDrawerProps> = ({
   isShuffled,
   onToggleShuffle,
   onRequestReset,
+  onStartRetryMissed,
   stats,
   bookmarkCount,
   filteredCount,
@@ -202,8 +204,19 @@ export const FilterDrawer: React.FC<FilterDrawerProps> = ({
             </div>
           </div>
 
-          {/* Shuffle & Reset */}
+          {/* Re-solve Missed, Shuffle & Reset */}
           <div className="border-t border-[#E6E2D8] pt-4 space-y-2">
+            {stats.incorrect > 0 && (
+              <button
+                type="button"
+                onClick={onStartRetryMissed}
+                className="w-full min-h-[42px] flex items-center justify-center gap-2 rounded-lg border border-[#F59E0B] bg-[#FFFBEB] px-3 py-2 text-sm font-semibold text-[#92400E] hover:bg-[#FEF3C7] transition-colors"
+              >
+                <RotateCcw className="h-4 w-4" aria-hidden="true" />
+                <span>Re-solve Missed Fresh ({stats.incorrect})</span>
+              </button>
+            )}
+
             <button
               type="button"
               onClick={onToggleShuffle}
