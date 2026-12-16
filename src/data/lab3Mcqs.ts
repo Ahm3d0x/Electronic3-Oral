@@ -2,12 +2,13 @@ import { McqQuestion } from '../types/mcq';
 
 /**
  * Lab 3 (Experiment 34) — Nonlinear Op Amp Circuits
- * 45 High-Yield MCQs (IDs 81–125)
- * Exact answer distribution: 11 A, 12 B, 11 C, 11 D (max consecutive streak <= 2)
+ * 42 High-Yield Conceptual & Figure-Based MCQs (IDs 76–117)
+ * Exact answer distribution: 11 A, 10 B, 10 C, 11 D (max consecutive streak <= 2)
+ * Figures attached ONLY to questions that require inspecting the figure to answer.
  */
 export const LAB3_MCQS: McqQuestion[] = [
   {
-    id: 81,
+    id: 76,
     lab: 'Lab 3: Nonlinear',
     topic: 'Active Diode Concept',
     question: 'What is the primary advantage of combining an op amp with a diode to build an "active diode circuit"?',
@@ -21,7 +22,7 @@ export const LAB3_MCQS: McqQuestion[] = [
     explanation: 'The op amp’s high open-loop gain divides the diode’s forward offset voltage ($0.7\\text{ V} / A_{OL}$), allowing rectification, peak detection, clipping, and clamping of millivolt signals.',
   },
   {
-    id: 82,
+    id: 77,
     lab: 'Lab 3: Nonlinear',
     topic: 'Active Diode Concept',
     question: 'Besides reducing the diode offset voltage, what additional benefit does the op amp provide in active diode circuits?',
@@ -35,7 +36,7 @@ export const LAB3_MCQS: McqQuestion[] = [
     explanation: 'As noted in Experiment 34, the buffering action of the op amp eliminates the effects of source and load resistances on diode circuits.',
   },
   {
-    id: 83,
+    id: 78,
     lab: 'Lab 3: Nonlinear',
     topic: 'Active Diode Threshold',
     question: 'If a silicon diode has an offset voltage of $0.7\\text{ V}$ and the op amp has an open-loop gain $A_{OL} = 100{,}000$, what input voltage just turns on the diode?',
@@ -49,12 +50,12 @@ export const LAB3_MCQS: McqQuestion[] = [
     explanation: 'From Eq. (34-1), $V_{in(\\text{on})} = \\dfrac{0.7\\text{ V}}{100{,}000} = 7\\ \\mu\\text{V}$. The op amp reduces the effective offset by a factor of $A_{OL}$.',
   },
   {
-    id: 84,
+    id: 79,
     lab: 'Lab 3: Nonlinear',
     topic: 'Comparator',
-    question: 'What is the simplest way to use an op amp, and what is this circuit called?',
+    question: 'What is the simplest way to use an op amp (without feedback resistors), and what is this circuit called?',
     options: {
-      A: 'Open-loop (no feedback resistors), called a comparator',
+      A: 'Open-loop, called a comparator',
       B: 'With $R_f = 100\\text{ k}\\Omega$, called a clamper',
       C: 'With a $100\\ \\mu\\text{F}$ feedback capacitor, called a peak detector',
       D: 'With unity feedback, called a voltage follower',
@@ -63,7 +64,7 @@ export const LAB3_MCQS: McqQuestion[] = [
     explanation: 'Using an op amp open-loop (without feedback resistors) is the simplest configuration and is called a comparator because it compares $V_1$ and $V_2$.',
   },
   {
-    id: 85,
+    id: 80,
     lab: 'Lab 3: Nonlinear',
     topic: 'Comparator Saturation',
     question: 'In an open-loop comparator powered by $\\pm 15\\text{ V}$, how close do the saturated output voltages ($\\pm V_{SAT}$) typically get to the supply rails?',
@@ -77,10 +78,12 @@ export const LAB3_MCQS: McqQuestion[] = [
     explanation: 'The lab manual notes that $\\pm V_{SAT}$ is typically $1\\text{ to }2\\text{ V}$ less than the supply voltage (around $\\pm 13\\text{–}14\\text{ V}$ for $\\pm 15\\text{ V}$ rails).',
   },
   {
-    id: 86,
+    id: 81,
     lab: 'Lab 3: Nonlinear',
     topic: 'Comparator',
-    question: 'Why does even a microvolt-level differential error voltage drive an open-loop comparator straight into $+V_{SAT}$ or $-V_{SAT}$?',
+    question: 'Referring to the comparator transfer curve in Fig. 34-1b, why does even a microvolt-level differential error voltage drive the output straight into $+V_{SAT}$ or $-V_{SAT}$?',
+    figure: '/assets/figures/fig-34-1.png',
+    figureCaption: 'Fig. 34-1 · (a) Comparator; (b) input-output characteristic',
     options: {
       A: 'Because the op amp’s open-loop voltage gain $A_{OL}$ is extremely high',
       B: 'Because the $30\\text{ pF}$ capacitor amplifies DC voltages',
@@ -88,13 +91,15 @@ export const LAB3_MCQS: McqQuestion[] = [
       D: 'Because the input impedance is $0\\ \\Omega$',
     },
     correct: 'A',
-    explanation: 'With no negative feedback, the full open-loop gain (e.g., $100{,}000$) multiplies any tiny microvolt difference between $V_1$ and $V_2$, snapping the output to $\\pm V_{SAT}$.',
+    explanation: 'With no negative feedback (Fig. 34-1a), the full open-loop gain multiplies any tiny microvolt difference between $V_1$ and $V_2$, snapping the steep curve in Fig. 34-1b to $\\pm V_{SAT}$.',
   },
   {
-    id: 87,
+    id: 82,
     lab: 'Lab 3: Nonlinear',
     topic: 'Go-No-Go Detector',
-    question: 'In the Go–No-Go detector of Fig. 34-6 (pin 2 grounded, opposing GREEN and RED LEDs at pin 6), what happens when pin 3 is adjusted to $+100\\text{ mV}$?',
+    question: 'In the Go–No-Go detector circuit of Fig. 34-6, what happens when pin 3 is adjusted to $+100\\text{ mV}$?',
+    figure: '/assets/figures/fig-34-6.png',
+    figureCaption: 'Fig. 34-6 · Go–no-go detector',
     options: {
       A: 'Output saturates to $-V_{SAT}$ and the RED LED turns ON',
       B: 'Output saturates to $+V_{SAT}$ and the GREEN LED turns ON ("go")',
@@ -102,13 +107,15 @@ export const LAB3_MCQS: McqQuestion[] = [
       D: 'Output stays at $+100\\text{ mV}$ and neither LED lights',
     },
     correct: 'B',
-    explanation: 'When $V_1 > V_2$ ($+100\\text{ mV} > 0\\text{ V}$), the error voltage is positive, driving pin 6 to $+V_{SAT}$, which forward-biases the GREEN LED ("go").',
+    explanation: 'In Fig. 34-6, pin 2 is grounded ($0\\text{ V}$), so $+100\\text{ mV}$ at pin 3 ($+$) drives pin 6 to $+V_{SAT}$, forward-biasing the GREEN LED ("go").',
   },
   {
-    id: 88,
+    id: 83,
     lab: 'Lab 3: Nonlinear',
     topic: 'Go-No-Go Detector',
-    question: 'In the Go–No-Go detector of Fig. 34-6 (pin 2 grounded), what occurs when pin 3 is set to $-100\\text{ mV}$?',
+    question: 'In the Go–No-Go detector circuit of Fig. 34-6, what occurs when pin 3 is set to $-100\\text{ mV}$?',
+    figure: '/assets/figures/fig-34-6.png',
+    figureCaption: 'Fig. 34-6 · Go–no-go detector',
     options: {
       A: 'Output goes to $+V_{SAT}$ and the GREEN LED turns ON',
       B: 'Output goes to $0\\text{ V}$ and both LEDs turn OFF',
@@ -116,13 +123,13 @@ export const LAB3_MCQS: McqQuestion[] = [
       D: 'The output oscillates at $100\\text{ Hz}$',
     },
     correct: 'C',
-    explanation: 'When $V_1 < V_2$ ($-100\\text{ mV} < 0\\text{ V}$), the negative error voltage drives pin 6 to $-V_{SAT}$, forward-biasing the opposing RED LED ("no go").',
+    explanation: 'With pin 2 grounded, $-100\\text{ mV}$ at pin 3 ($+$) drives pin 6 to $-V_{SAT}$, forward-biasing the opposing RED LED ("no go") shown in Fig. 34-6.',
   },
   {
-    id: 89,
+    id: 84,
     lab: 'Lab 3: Nonlinear',
     topic: 'Go-No-Go Detector',
-    question: 'Why is the comparator circuit of Fig. 34-6 called a "go–no-go detector"?',
+    question: 'Why is the comparator indicator circuit of Experiment 34 called a "go–no-go detector"?',
     options: {
       A: 'It compares an input against a reference and produces only two saturated LED states showing whether the input is above ("go") or below ("no go") the threshold',
       B: 'It amplifies small AC signals linearly with a gain of $10$',
@@ -133,10 +140,10 @@ export const LAB3_MCQS: McqQuestion[] = [
     explanation: 'A go–no-go detector gives a binary visual pass/fail indication: GREEN ($+V_{SAT}$) when input exceeds reference, RED ($-V_{SAT}$) when below reference.',
   },
   {
-    id: 90,
+    id: 85,
     lab: 'Lab 3: Nonlinear',
     topic: 'Go-No-Go Detector',
-    question: 'In Fig. 34-6, what is the LED state when $V_1$ is adjusted right at the exact switching threshold ($V_1 = V_2$)?',
+    question: 'In a Go–No-Go LED comparator, what is the LED state when the input voltage is adjusted right at the exact switching threshold ($V_1 = V_2$)?',
     options: {
       A: 'Both LEDs always glow at full brightness simultaneously',
       B: 'The output locks permanently at $+7.5\\text{ V}$',
@@ -147,10 +154,12 @@ export const LAB3_MCQS: McqQuestion[] = [
     explanation: 'At $V_1 = V_2$, the comparator sits in its steep transition region, so tiny noise or offset voltages make the LED state indeterminate in practice.',
   },
   {
-    id: 91,
+    id: 86,
     lab: 'Lab 3: Nonlinear',
     topic: 'Go-No-Go Detector',
     question: 'Suppose pin 2 of the Go–No-Go detector (Fig. 34-6) is connected to $+1.5\\text{ V}$ instead of ground. How does the circuit behave as the pin 3 potentiometer is varied?',
+    figure: '/assets/figures/fig-34-6.png',
+    figureCaption: 'Fig. 34-6 · Go–no-go detector',
     options: {
       A: 'The switching threshold remains at $0\\text{ V}$',
       B: 'The RED LED stays ON permanently for all voltages',
@@ -161,10 +170,12 @@ export const LAB3_MCQS: McqQuestion[] = [
     explanation: 'Pin 2 sets the reference voltage $V_2$. Moving pin 2 to $+1.5\\text{ V}$ shifts the threshold to $+1.5\\text{ V}$: above $+1.5\\text{ V}$ gives $+V_{SAT}$ (GREEN), below gives $-V_{SAT}$ (RED).',
   },
   {
-    id: 92,
+    id: 87,
     lab: 'Lab 3: Nonlinear',
     topic: 'Active Half-Wave Rectifier',
-    question: 'In the active half-wave rectifier (Fig. 34-2), what happens during the POSITIVE half-cycle of the input signal ($v_{in} > 7\\ \\mu\\text{V}$)?',
+    question: 'In the active half-wave rectifier of Fig. 34-2, what happens during the POSITIVE half-cycle of the input signal ($v_{in} > 7\\ \\mu\\text{V}$)?',
+    figure: '/assets/figures/fig-34-2.png',
+    figureCaption: 'Fig. 34-2 · Active half-wave rectifier',
     options: {
       A: 'The diode turns OFF and the output stays at $0\\text{ V}$',
       B: 'The op-amp output goes positive, turns the diode ON, and the circuit acts as a voltage follower passing the positive half-cycle across $R_L$',
@@ -172,13 +183,13 @@ export const LAB3_MCQS: McqQuestion[] = [
       D: 'The output equals $v_{in} - 0.7\\text{ V}$ across $R_L$',
     },
     correct: 'B',
-    explanation: 'When $v_{in}$ goes positive, pin 6 rises high enough to forward-bias the diode, closing the unity-gain negative feedback loop so the circuit acts as a voltage follower across $R_L$.',
+    explanation: 'When $v_{in}$ goes positive, pin 6 rises high enough to forward-bias the diode shown in Fig. 34-2, closing the unity-gain negative feedback loop so the circuit acts as a voltage follower across $R_L$.',
   },
   {
-    id: 93,
+    id: 88,
     lab: 'Lab 3: Nonlinear',
     topic: 'Active Half-Wave Rectifier',
-    question: 'In the active half-wave rectifier (Fig. 34-2), what occurs during the NEGATIVE half-cycle of the input signal?',
+    question: 'In an active positive half-wave rectifier, what occurs during the NEGATIVE half-cycle of the input signal?',
     options: {
       A: 'The op-amp output goes positive and clamps $R_L$ at $+V_p$',
       B: 'The diode conducts in reverse and passes $-v_{in}$',
@@ -189,10 +200,10 @@ export const LAB3_MCQS: McqQuestion[] = [
     explanation: 'During the negative half-cycle, the op-amp output drives negative, reverse-biasing (turning OFF) the diode; with the diode open, no current flows in $R_L$ and $v_{out} = 0\\text{ V}$.',
   },
   {
-    id: 94,
+    id: 89,
     lab: 'Lab 3: Nonlinear',
     topic: 'Active Half-Wave Rectifier',
-    question: 'An active half-wave rectifier (Fig. 34-7a) is driven by a $100\\text{ mV}$ peak sine wave. What is the ideal peak output voltage across the $10\\text{ k}\\Omega$ load resistor?',
+    question: 'An active half-wave rectifier is driven by a $100\\text{ mV}$ peak sine wave. What is the ideal peak output voltage across the $10\\text{ k}\\Omega$ load resistor?',
     options: {
       A: '$0\\text{ V}$ because $100\\text{ mV} < 0.7\\text{ V}$',
       B: '$100\\text{ mV}$ peak (not $100\\text{ mV} - 0.7\\text{ V}$)',
@@ -204,10 +215,10 @@ export const LAB3_MCQS: McqQuestion[] = [
     trapNote: 'Revision sheet highlight: $100\\text{ mV}$ peak in $\\to 100\\text{ mV}$ peak out (NOT $100\\text{ mV} - 0.7\\text{ V}$).',
   },
   {
-    id: 95,
+    id: 90,
     lab: 'Lab 3: Nonlinear',
     topic: 'Active Half-Wave Rectifier',
-    question: 'If the input sine wave to the active half-wave rectifier (Fig. 34-7a) has a peak voltage of $250\\text{ mV}$, what is the expected peak output voltage?',
+    question: 'If the input sine wave to an active half-wave rectifier has a peak voltage of $250\\text{ mV}$, what is the expected peak output voltage?',
     options: {
       A: 'Approximately $250\\text{ mV}$ peak',
       B: 'Approximately $0\\text{ V}$',
@@ -218,10 +229,12 @@ export const LAB3_MCQS: McqQuestion[] = [
     explanation: 'An active half-wave rectifier produces a half-wave output whose peak equals the input peak ($250\\text{ mV}$), because the diode drop is effectively eliminated (Lab 3 Written Q4).',
   },
   {
-    id: 96,
+    id: 91,
     lab: 'Lab 3: Nonlinear',
     topic: 'Reversed Diode Effect',
-    question: 'What happens to the output of the active half-wave rectifier (Fig. 34-7a) if the diode is reversed and a $100\\text{ mV}$ peak sine wave is applied?',
+    question: 'What happens to the output of the active rectifier in Fig. 34-7a if the diode is reversed and a $100\\text{ mV}$ peak sine wave is applied?',
+    figure: '/assets/figures/fig-34-7.png',
+    figureCaption: 'Fig. 34-7 · (a) Active half-wave rectifier; (b) active peak detector',
     options: {
       A: 'Both half-cycles pass as a full-wave rectified output',
       B: 'The output becomes a steady $+100\\text{ mV}$ DC voltage',
@@ -229,13 +242,13 @@ export const LAB3_MCQS: McqQuestion[] = [
       D: 'It becomes a negative half-wave rectifier passing the negative half-cycle ($-100\\text{ mV}$ peak) and blocking the positive half-cycle at $0\\text{ V}$',
     },
     correct: 'D',
-    explanation: 'Reversing the diode reverses conduction polarity: the diode turns ON during negative half-cycles (passing $-100\\text{ mV}$ peak) and turns OFF during positive half-cycles ($0\\text{ V}$).',
+    explanation: 'Reversing the diode in Fig. 34-7a reverses conduction polarity: the diode turns ON during negative half-cycles (passing $-100\\text{ mV}$ peak) and turns OFF during positive half-cycles ($0\\text{ V}$).',
   },
   {
-    id: 97,
+    id: 92,
     lab: 'Lab 3: Nonlinear',
     topic: 'Active Half-Wave Rectifier',
-    question: 'In Experiment 34, how can the active half-wave rectifier (Fig. 34-2) be adapted to measure sinusoidal voltages in the millivolt region as rms millivolts?',
+    question: 'In Experiment 34, how can the active half-wave rectifier be adapted to measure sinusoidal voltages in the millivolt region as rms millivolts?',
     options: {
       A: 'By removing the load resistor $R_L$ completely',
       B: 'By adding a milliammeter in series with $R_L$ and calibrating the meter with the proper value of $R_L$',
@@ -246,35 +259,21 @@ export const LAB3_MCQS: McqQuestion[] = [
     explanation: 'The lab manual notes that adding a milliammeter in series with $R_L$ (with the proper $R_L$ value) lets us calibrate the meter to indicate rms millivolts.',
   },
   {
-    id: 98,
-    lab: 'Lab 3: Nonlinear',
-    topic: 'Active Half-Wave Rectifier',
-    question: 'In the Experiment 34 lab procedure for the active half-wave rectifier (Fig. 34-7a), what input frequency and load resistor value are used?',
-    options: {
-      A: '$100\\text{ Hz}$ input and $10\\text{ k}\\Omega$ load resistor',
-      B: '$10\\text{ kHz}$ input and $100\\ \\Omega$ load resistor',
-      C: '$30\\text{ kHz}$ input and $200\\text{ k}\\Omega$ load resistor',
-      D: '$1\\text{ kHz}$ input and $2.2\\text{ k}\\Omega$ load resistor',
-    },
-    correct: 'A',
-    explanation: 'Steps 5–8 of Experiment 34 specify a $100\\text{ Hz}$ sinusoidal generator across a $10\\text{ k}\\Omega$ load resistor (tested at $1\\text{ V}$ peak and $100\\text{ mV}$ peak).',
-  },
-  {
-    id: 99,
+    id: 93,
     lab: 'Lab 3: Nonlinear',
     topic: 'Active Peak Detector',
-    question: 'What single component is added to the active half-wave rectifier (Fig. 34-7a) to convert it into the active peak detector (Fig. 34-7b)?',
+    question: 'What single component is added to an active half-wave rectifier to convert it into an active peak detector?',
     options: {
       A: 'A $2.2\\text{ k}\\Omega$ series input resistor',
       B: 'A $5\\text{ k}\\Omega$ potentiometer on pins 1 and 5',
       C: 'A second opposing LED across pin 6',
-      D: 'A $100\\ \\mu\\text{F}$ capacitor connected across the $10\\text{ k}\\Omega$ load resistor',
+      D: 'A capacitor ($100\\ \\mu\\text{F}$) connected in parallel across the load resistor $R_L$',
     },
     correct: 'D',
     explanation: 'An active peak detector is formed simply by connecting a capacitor ($100\\ \\mu\\text{F}$ in Experiment 34) in parallel across the load resistor of the active half-wave rectifier.',
   },
   {
-    id: 100,
+    id: 94,
     lab: 'Lab 3: Nonlinear',
     topic: 'Active Peak Detector',
     question: 'What type of output waveform does an ideal peak detector produce for a sinusoidal input of peak voltage $V_p$?',
@@ -288,10 +287,12 @@ export const LAB3_MCQS: McqQuestion[] = [
     explanation: 'The capacitor charges to the peak input voltage and holds it, so a peak detector produces a steady DC output voltage equal to $V_p$.',
   },
   {
-    id: 101,
+    id: 95,
     lab: 'Lab 3: Nonlinear',
     topic: 'Passive vs Active Peak Detector',
-    question: 'How does the output voltage of a passive peak detector compare with that of an active peak detector for a positive input peak $V_p$?',
+    question: 'Comparing the two peak detectors in Fig. 34-3a and Fig. 34-3b, how does the output voltage of the passive circuit compare with the active circuit for a positive input peak $V_p$?',
+    figure: '/assets/figures/fig-34-3.png',
+    figureCaption: 'Fig. 34-3 · (a) Passive peak detector; (b) active peak detector',
     options: {
       A: 'Both output exactly $V_p$ at all signal levels',
       B: 'Passive outputs $2V_p$; active outputs $V_p$',
@@ -299,13 +300,13 @@ export const LAB3_MCQS: McqQuestion[] = [
       D: 'Passive outputs $V_p - V_D \\approx V_p - 0.7\\text{ V}$; active outputs $\\approx V_p$ (accurate down to millivolts)',
     },
     correct: 'D',
-    explanation: 'A passive peak detector loses one diode drop ($V_p - 0.7\\text{ V}$) and is only useful when $V_p \\gg 0.7\\text{ V}$; an active peak detector compensates the diode drop so $V_{dc} \\approx V_p$.',
+    explanation: 'A passive peak detector (Fig. 34-3a) loses one diode drop ($V_p - \\phi$) and is only useful when $V_p \\gg 0.7\\text{ V}$; an active peak detector (Fig. 34-3b) compensates the diode drop so $V_{dc} \\approx V_p$.',
   },
   {
-    id: 102,
+    id: 96,
     lab: 'Lab 3: Nonlinear',
     topic: 'Active Peak Detector',
-    question: 'Based on ideal active peak-detector operation (Fig. 34-7b), what DC output voltage is expected for a sine wave with a peak value of $375\\text{ mV}$?',
+    question: 'Based on ideal active peak-detector operation, what DC output voltage is expected for a sine wave with a peak value of $375\\text{ mV}$?',
     options: {
       A: '$0\\text{ V}$',
       B: '$750\\text{ mV}$ DC',
@@ -316,10 +317,12 @@ export const LAB3_MCQS: McqQuestion[] = [
     explanation: 'Because the op amp compensates for the diode offset voltage, the active peak detector outputs a steady DC voltage equal to the input peak: $375\\text{ mV}$ DC (Lab 3 Written Q5).',
   },
   {
-    id: 103,
+    id: 97,
     lab: 'Lab 3: Nonlinear',
     topic: 'Active Peak Detector',
-    question: 'What happens to the output of the active peak detector (Fig. 34-7b) if the diode is reversed?',
+    question: 'What happens to the output of the active peak detector in Fig. 34-7b if the diode is reversed?',
+    figure: '/assets/figures/fig-34-7.png',
+    figureCaption: 'Fig. 34-7 · (a) Active half-wave rectifier; (b) active peak detector',
     options: {
       A: 'The output remains $+V_p$ DC',
       B: 'It becomes a negative peak detector producing a negative DC output equal to $-V_p$',
@@ -330,10 +333,10 @@ export const LAB3_MCQS: McqQuestion[] = [
     explanation: 'Reversing the diode in Fig. 34-7b makes the capacitor charge on the negative peaks, turning the circuit into a negative peak detector outputting $-V_p$ DC (Lab 3 Written Q6).',
   },
   {
-    id: 104,
+    id: 98,
     lab: 'Lab 3: Nonlinear',
     topic: 'Active Peak Detector',
-    question: 'When a passive peak detector (Fig. 34-3a) receives a $100\\text{ mV}$ peak sine wave, why does it fail to produce a usable DC output?',
+    question: 'When a passive peak detector receives a $100\\text{ mV}$ peak sine wave, why does it fail to produce a usable DC output?',
     options: {
       A: 'Because $100\\text{ mV}$ is well below the silicon diode’s $0.7\\text{ V}$ forward offset voltage, so the diode never turns ON',
       B: 'Because the $100\\ \\mu\\text{F}$ capacitor shorts DC to ground',
@@ -344,10 +347,10 @@ export const LAB3_MCQS: McqQuestion[] = [
     explanation: 'A passive diode requires $\\approx 0.7\\text{ V}$ to conduct, so a $100\\text{ mV}$ signal cannot turn it on. An active peak detector lowers the threshold to microvolts.',
   },
   {
-    id: 105,
+    id: 99,
     lab: 'Lab 3: Nonlinear',
     topic: 'Active Positive Limiter',
-    question: 'What is another name for the active positive limiter of Fig. 34-4, and what is its core function?',
+    question: 'What is another name for an active positive limiter, and what is its core function?',
     options: {
       A: 'Clamper; it shifts the entire waveform’s DC level upward',
       B: 'Comparator; it converts a sine wave into $\\pm V_{SAT}$ pulses',
@@ -358,10 +361,12 @@ export const LAB3_MCQS: McqQuestion[] = [
     explanation: 'An active limiter (also called a clipper) removes or clips the portion of a waveform above (or below) $V_{REF}$ without shifting the entire waveform.',
   },
   {
-    id: 106,
+    id: 100,
     lab: 'Lab 3: Nonlinear',
     topic: 'Active Positive Limiter',
-    question: 'In the active positive limiter (Fig. 34-4 / Fig. 34-8), what happens to the op-amp output and diode state when $V_{in}$ rises ABOVE $V_{REF}$?',
+    question: 'In the active limiter circuit of Fig. 34-4, what happens to the op-amp output and diode state when $V_{in}$ rises ABOVE $V_{REF}$?',
+    figure: '/assets/figures/fig-34-4.png',
+    figureCaption: 'Fig. 34-4 · Active limiter (clipper)',
     options: {
       A: 'Op-amp output goes positive, diode turns OFF, and $V_{in}$ passes unchanged',
       B: 'Op-amp output goes to $0\\text{ V}$ and both inputs short together',
@@ -369,13 +374,13 @@ export const LAB3_MCQS: McqQuestion[] = [
       D: 'Op-amp output goes negative, turning the diode ON and clamping $V_{out}$ at approximately $V_{REF}$',
     },
     correct: 'D',
-    explanation: 'Because $V_{in}$ drives the inverting ($-$) terminal through $R$, when $V_{in} > V_{REF}$ the error voltage drives pin 6 negative, turning the diode ON and closing feedback to hold $V_{out} = V_{REF}$.',
+    explanation: 'In Fig. 34-4, $V_{in}$ drives the inverting ($-$) terminal through $R$; when $V_{in} > V_{REF}$, the error voltage drives pin 6 negative, turning the diode ON and clamping $V_{out} = V_{REF}$.',
   },
   {
-    id: 107,
+    id: 101,
     lab: 'Lab 3: Nonlinear',
     topic: 'Active Positive Limiter',
-    question: 'In the active positive limiter (Fig. 34-4), what happens when $V_{in}$ goes negative (below $V_{REF}$)?',
+    question: 'In an active positive limiter, what happens when $V_{in}$ goes negative (below $V_{REF}$)?',
     options: {
       A: 'Op-amp output goes positive, turning the diode OFF and opening the loop, so the negative half-cycle passes to $V_{out}$',
       B: 'Op-amp output goes negative, turning the diode ON and clipping the negative peak',
@@ -386,10 +391,10 @@ export const LAB3_MCQS: McqQuestion[] = [
     explanation: 'When $V_{in} < V_{REF}$, pin 6 goes positive, reverse-biasing (turning OFF) the diode and opening the feedback loop; $V_{out}$ is then free to follow $V_{in}$ through the series resistor.',
   },
   {
-    id: 108,
+    id: 102,
     lab: 'Lab 3: Nonlinear',
     topic: 'Active Positive Limiter',
-    question: 'In the active positive limiter of Fig. 34-4, with the potentiometer wiper turned all the way to the grounded left end ($V_{REF} = 0\\text{ V}$), what appears at $V_{out}$ for a symmetrical sine wave?',
+    question: 'In an active positive limiter with the potentiometer wiper set to ground ($V_{REF} = 0\\text{ V}$), what appears at $V_{out}$ for a symmetrical sine wave?',
     options: {
       A: 'Only the positive half-cycle appears; the negative half-cycle is clipped at $0\\text{ V}$',
       B: 'The positive half-cycle is clipped at $0\\text{ V}$, while the negative half-cycle passes unchanged',
@@ -400,24 +405,12 @@ export const LAB3_MCQS: McqQuestion[] = [
     explanation: 'With $V_{REF} = 0\\text{ V}$, any positive $V_{in}$ turns the diode ON and clamps $V_{out} = 0\\text{ V}$, while negative $V_{in}$ turns the diode OFF and passes the negative half-cycle.',
   },
   {
-    id: 109,
+    id: 103,
     lab: 'Lab 3: Nonlinear',
     topic: 'Active Positive Limiter',
-    question: 'In the lab circuit of Fig. 34-8 (active positive limiter), what are the values of the series input resistor and the $V_{REF}$ potentiometer?',
-    options: {
-      A: '$2.2\\text{ k}\\Omega$ series resistor and $1\\text{ k}\\Omega$ potentiometer',
-      B: '$100\\text{ k}\\Omega$ series resistor and $5\\text{ k}\\Omega$ potentiometer',
-      C: '$10\\text{ k}\\Omega$ series resistor and $200\\text{ k}\\Omega$ potentiometer',
-      D: '$100\\ \\Omega$ series resistor and $10\\text{ k}\\Omega$ potentiometer',
-    },
-    correct: 'A',
-    explanation: 'Fig. 34-8 uses a $2.2\\text{ k}\\Omega$ series resistor on the input and a $1\\text{ k}\\Omega$ potentiometer to vary the clipping reference level $V_{REF}$.',
-  },
-  {
-    id: 110,
-    lab: 'Lab 3: Nonlinear',
-    topic: 'Active Positive Limiter',
-    question: 'If the diode in the active positive limiter of Fig. 34-8 is reversed, how does the circuit function?',
+    question: 'If the diode in the limiter circuit of Fig. 34-8 is reversed, how does the circuit function?',
+    figure: '/assets/figures/fig-34-8.png',
+    figureCaption: 'Fig. 34-8 · Lab active limiter circuit',
     options: {
       A: 'It becomes an active positive clamper',
       B: 'It becomes an active negative limiter that clips negative peaks below $V_{REF}$ while passing the positive portion',
@@ -428,10 +421,12 @@ export const LAB3_MCQS: McqQuestion[] = [
     explanation: 'Reversing the diode in Fig. 34-8 reverses the conduction condition, creating an active negative limiter that clips negative peaks at $V_{REF}$ and passes positive half-cycles (Lab 3 Written Q8).',
   },
   {
-    id: 111,
+    id: 104,
     lab: 'Lab 3: Nonlinear',
     topic: 'Active Positive Limiter',
-    question: 'Is the circuit of Fig. 34-8 in Experiment 34 a positive limiter or a negative limiter, and why can it clip low-level ($100\\text{ mV}$) signals cleanly?',
+    question: 'Looking at the schematic of Fig. 34-8, is this circuit a positive limiter or a negative limiter, and why can it clip low-level ($100\\text{ mV}$) signals cleanly?',
+    figure: '/assets/figures/fig-34-8.png',
+    figureCaption: 'Fig. 34-8 · Lab active limiter circuit',
     options: {
       A: 'Negative limiter; because of the $100\\ \\mu\\text{F}$ capacitor',
       B: 'Positive limiter; because the $2.2\\text{ k}\\Omega$ resistor boosts gain by $1000$',
@@ -439,13 +434,13 @@ export const LAB3_MCQS: McqQuestion[] = [
       D: 'Negative limiter; because pin 4 is connected to $-15\\text{ V}$',
     },
     correct: 'C',
-    explanation: 'Fig. 34-8 is an active positive limiter. Because the op amp divides the diode offset voltage down to microvolts, it can accurately clip millivolt-level ($100\\text{ mV}$) signals.',
+    explanation: 'From the diode orientation in Fig. 34-8, the diode conducts when pin 6 goes negative ($V_{in} > V_{REF}$), making it an active positive limiter. The op amp divides the diode offset voltage down to microvolts.',
   },
   {
-    id: 112,
+    id: 105,
     lab: 'Lab 3: Nonlinear',
     topic: 'Active Positive Limiter',
-    question: 'In the active positive limiter (Fig. 34-4), what is the purpose of the series resistor $R$ ($2.2\\text{ k}\\Omega$) between $V_{in}$ and the inverting node?',
+    question: 'In the active positive limiter, what is the purpose of the series resistor $R$ ($2.2\\text{ k}\\Omega$) between $V_{in}$ and the inverting node?',
     options: {
       A: 'It sets the closed-loop gain equal to $2200$',
       B: 'It charges the peak detector capacitor',
@@ -456,10 +451,12 @@ export const LAB3_MCQS: McqQuestion[] = [
     explanation: 'When the diode turns ON and clamps $V_{out}$ at $V_{REF}$, the series resistor $R$ absorbs the difference $(V_{in} - V_{REF})$ so the input generator is not shorted directly to $V_{REF}$.',
   },
   {
-    id: 113,
+    id: 106,
     lab: 'Lab 3: Nonlinear',
     topic: 'Active Positive Clamper',
-    question: 'In the active positive clamper (Fig. 34-5), what happens during the FIRST negative half-cycle of a symmetrical $\\pm V_p$ input sine wave?',
+    question: 'In the active clamper circuit of Fig. 34-5, what happens during the FIRST negative half-cycle of a symmetrical $\\pm V_p$ input sine wave?',
+    figure: '/assets/figures/fig-34-5.png',
+    figureCaption: 'Fig. 34-5 · Active positive clamper',
     options: {
       A: 'The op-amp output goes negative and keeps the diode permanently OFF',
       B: 'The op-amp output goes positive, turning the diode ON so the series capacitor charges to the peak value $V_p$',
@@ -467,13 +464,13 @@ export const LAB3_MCQS: McqQuestion[] = [
       D: 'The output saturates at $-V_{SAT}$',
     },
     correct: 'B',
-    explanation: 'During the first negative half-cycle, the inverting input goes negative, driving the op-amp output positive to turn the diode ON and charge the series capacitor to $+V_p$.',
+    explanation: 'During the first negative half-cycle in Fig. 34-5, the inverting input goes negative, driving the op-amp output positive to turn the diode ON and charge the series capacitor to $+V_p$.',
   },
   {
-    id: 114,
+    id: 107,
     lab: 'Lab 3: Nonlinear',
     topic: 'Active Positive Clamper',
-    question: 'In the active positive clamper (Fig. 34-5), what happens to the diode just beyond the first negative peak?',
+    question: 'In an active positive clamper, what happens to the diode just beyond the first negative peak?',
     options: {
       A: 'It stays ON continuously for the entire positive half-cycle',
       B: 'It breaks down and shorts the load resistor',
@@ -484,10 +481,10 @@ export const LAB3_MCQS: McqQuestion[] = [
     explanation: 'Just past the negative peak, the diode turns OFF; the capacitor’s stored DC voltage $+V_p$ adds to $v_{in}$, clamping the negative peak at $0\\text{ V}$.',
   },
   {
-    id: 115,
+    id: 108,
     lab: 'Lab 3: Nonlinear',
     topic: 'Active Positive Clamper',
-    question: 'For an ideal symmetrical sinusoidal input swinging from $-V_p$ to $+V_p$, what is the steady-state output voltage range of the active positive clamper (Fig. 34-5)?',
+    question: 'For an ideal symmetrical sinusoidal input swinging from $-V_p$ to $+V_p$, what is the steady-state output voltage range of an active positive clamper?',
     options: {
       A: '$0\\text{ V}$ to $+V_p$',
       B: '$-V_p$ to $0\\text{ V}$',
@@ -498,7 +495,7 @@ export const LAB3_MCQS: McqQuestion[] = [
     explanation: 'Adding the capacitor’s $+V_p$ DC charge to a $\\pm V_p$ sine wave shifts the waveform upward to swing cleanly from $0\\text{ V}$ to $+2V_p$.',
   },
   {
-    id: 116,
+    id: 109,
     lab: 'Lab 3: Nonlinear',
     topic: 'Clipper vs Clamper',
     question: 'What is the key conceptual distinction between an active clipper (limiter) and an active clamper?',
@@ -512,7 +509,7 @@ export const LAB3_MCQS: McqQuestion[] = [
     explanation: 'MCQ Alert: A clipper/limiter cuts off part of the waveform at $V_{REF}$ (changes amplitude), whereas a clamper adds a DC shift while preserving peak-to-peak amplitude $V_{pp}$.',
   },
   {
-    id: 117,
+    id: 110,
     lab: 'Lab 3: Nonlinear',
     topic: 'Active Positive Clamper',
     question: 'If a $200\\text{ mV}$ peak ($400\\text{ mV}_{\\text{p-p}}$) symmetrical sine wave drives an ideal active positive clamper, what are the output minimum, maximum, and peak-to-peak voltages?',
@@ -526,7 +523,7 @@ export const LAB3_MCQS: McqQuestion[] = [
     explanation: 'An active positive clamper shifts $\\pm 200\\text{ mV}$ upward to $0\\text{ V} \\to +2V_p = +400\\text{ mV}$, preserving the full $400\\text{ mV}_{\\text{p-p}}$ swing.',
   },
   {
-    id: 118,
+    id: 111,
     lab: 'Lab 3: Nonlinear',
     topic: 'Nonlinear Circuit Comparison',
     question: 'Which nonlinear circuit in Experiment 34 has NO feedback path (operates completely open-loop)?',
@@ -540,7 +537,7 @@ export const LAB3_MCQS: McqQuestion[] = [
     explanation: 'Only the comparator operates open-loop (no feedback resistors or diode loop); all active diode circuits place the diode inside a negative feedback loop.',
   },
   {
-    id: 119,
+    id: 112,
     lab: 'Lab 3: Nonlinear',
     topic: 'Nonlinear Circuit Comparison',
     question: 'Where is the capacitor placed in an active peak detector versus an active positive clamper?',
@@ -551,55 +548,43 @@ export const LAB3_MCQS: McqQuestion[] = [
       D: 'Across pins 1 and 5 in both circuits',
     },
     correct: 'C',
-    explanation: 'Fig. 34-3b (peak detector) puts a $100\\ \\mu\\text{F}$ capacitor across $R_L$ to hold DC $V_p$, whereas Fig. 34-5 (clamper) places the capacitor in series with the input to add a DC level shift.',
+    explanation: 'The active peak detector puts a $100\\ \\mu\\text{F}$ capacitor across $R_L$ to hold DC $V_p$, whereas the active clamper places the capacitor in series with the input to add a DC level shift.',
   },
   {
-    id: 120,
-    lab: 'Lab 3: Nonlinear',
-    topic: 'Lab 3 Components',
-    question: 'Which small-signal diode is specified in the Experiment 34 Materials Required list for the active rectifier, peak detector, and limiter?',
-    options: {
-      A: 'LM741C',
-      B: '1N914 (or any small-signal diode)',
-      C: 'TIL221',
-      D: 'TIL222',
-    },
-    correct: 'B',
-    explanation: 'The Experiment 34 Materials Required list specifies a 1N914 (or equivalent small-signal diode) for the active diode circuits, while TIL221/TIL222 are the red and green LEDs.',
-  },
-  {
-    id: 121,
+    id: 113,
     lab: 'Lab 3: Nonlinear',
     topic: 'Active Diode Threshold',
     question: 'If an op amp has $A_{OL} = 200{,}000$ instead of $100{,}000$ and drives a $0.7\\text{ V}$ diode, how does the effective diode turn-on threshold change?',
     options: {
-      A: 'It doubles to $14\\ \\mu\\text{V}$',
+      A: 'It halves to $3.5\\ \\mu\\text{V}$',
       B: 'It remains fixed at $0.7\\text{ V}$',
-      C: 'It halves to $3.5\\ \\mu\\text{V}$',
+      C: 'It doubles to $14\\ \\mu\\text{V}$',
       D: 'It drops to $70\\text{ mV}$',
     },
-    correct: 'C',
+    correct: 'A',
     explanation: 'Because $V_{in(\\text{on})} = V_D / A_{OL}$, doubling $A_{OL}$ from $100{,}000$ to $200{,}000$ cuts the effective threshold in half: $0.7 / 200{,}000 = 3.5\\ \\mu\\text{V}$.',
   },
   {
-    id: 122,
+    id: 114,
     lab: 'Lab 3: Nonlinear',
     topic: 'Active Positive Limiter',
-    question: 'In the active positive limiter (Fig. 34-4), how do you raise the positive clipping threshold from $0\\text{ V}$ to $+0.5\\text{ V}$?',
+    question: 'In an active positive limiter, how do you raise the positive clipping threshold from $0\\text{ V}$ to $+0.5\\text{ V}$?',
     options: {
       A: 'Reverse the diode polarity',
-      B: 'Adjust the $1\\text{ k}\\Omega$ potentiometer wiper so that $V_{REF} = +0.5\\text{ V}$ at the noninverting input',
-      C: 'Replace the $2.2\\text{ k}\\Omega$ resistor with a $100\\ \\mu\\text{F}$ capacitor',
+      B: 'Adjust the potentiometer wiper so that $V_{REF} = +0.5\\text{ V}$ at the noninverting input',
+      C: 'Replace the series resistor with a $100\\ \\mu\\text{F}$ capacitor',
       D: 'Disconnect the negative power supply pin 4',
     },
     correct: 'B',
-    explanation: 'The clipping level equals $V_{REF}$ applied to the noninverting ($+$) terminal; adjusting the $1\\text{ k}\\Omega$ potentiometer sets $V_{REF}$ to $+0.5\\text{ V}$.',
+    explanation: 'The clipping level equals $V_{REF}$ applied to the noninverting ($+$) terminal; adjusting the potentiometer sets $V_{REF}$ to $+0.5\\text{ V}$.',
   },
   {
-    id: 123,
+    id: 115,
     lab: 'Lab 3: Nonlinear',
     topic: 'Active Half-Wave Rectifier',
     question: 'In the active half-wave rectifier (Fig. 34-2), why is the feedback path taken from the CATHODE side of the diode (at $R_L$) rather than from the op-amp output pin 6?',
+    figure: '/assets/figures/fig-34-2.png',
+    figureCaption: 'Fig. 34-2 · Active half-wave rectifier',
     options: {
       A: 'So the diode is enclosed inside the feedback loop, forcing the op amp to raise pin 6 by $+0.7\\text{ V}$ and cancel the diode drop across $R_L$',
       B: 'So the circuit operates open-loop like a comparator',
@@ -607,13 +592,13 @@ export const LAB3_MCQS: McqQuestion[] = [
       D: 'To increase the diode forward drop to $1.4\\text{ V}$',
     },
     correct: 'A',
-    explanation: 'Enclosing the diode inside the negative feedback loop makes the op amp automatically add $+0.7\\text{ V}$ at pin 6 so the load voltage $v_{out}$ tracks $v_{in}$ without the $0.7\\text{ V}$ loss.',
+    explanation: 'Enclosing the diode inside the negative feedback loop (Fig. 34-2) makes the op amp automatically add $+0.7\\text{ V}$ at pin 6 so the load voltage $v_{out}$ tracks $v_{in}$ without the $0.7\\text{ V}$ loss.',
   },
   {
-    id: 124,
+    id: 116,
     lab: 'Lab 3: Nonlinear',
     topic: 'Go-No-Go Detector',
-    question: 'In the Go–No-Go detector (Fig. 34-6), why are the GREEN and RED LEDs wired in opposing (anti-parallel) directions from pin 6 to ground?',
+    question: 'In a Go–No-Go detector, why are the GREEN and RED LEDs wired in opposing (anti-parallel) directions from pin 6 to ground?',
     options: {
       A: 'So both LEDs light simultaneously during $+V_{SAT}$',
       B: 'To double the op amp’s slew rate',
@@ -624,17 +609,17 @@ export const LAB3_MCQS: McqQuestion[] = [
     explanation: 'Connecting the LEDs in opposite polarities ensures GREEN conducts only when pin 6 is at $+V_{SAT}$ and RED conducts only when pin 6 is at $-V_{SAT}$.',
   },
   {
-    id: 125,
+    id: 117,
     lab: 'Lab 3: Nonlinear',
     topic: 'Waveform Identification',
     question: 'Which nonlinear circuit converts a symmetrical $\\pm 1\\text{ V}$ sine wave into a steady $+1\\text{ V}$ DC level?',
     options: {
-      A: 'Active positive clamper',
-      B: 'Active peak detector',
+      A: 'Active peak detector',
+      B: 'Active positive clamper',
       C: 'Active half-wave rectifier',
       D: 'Active positive limiter with $V_{REF} = 0\\text{ V}$',
     },
-    correct: 'B',
+    correct: 'A',
     explanation: 'An active peak detector charges its $100\\ \\mu\\text{F}$ capacitor to the input peak and holds a steady DC output equal to $+V_p = +1\\text{ V}$.',
   },
 ];

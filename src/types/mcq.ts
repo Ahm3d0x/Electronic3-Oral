@@ -26,6 +26,8 @@ export interface McqQuestion {
   correct: OptionLetter;
   explanation: string;
   trapNote?: string;
+  figure?: string;
+  figureCaption?: string;
 }
 
 export interface MockExamModel {

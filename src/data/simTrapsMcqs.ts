@@ -2,15 +2,16 @@ import { McqQuestion } from '../types/mcq';
 
 /**
  * Simulation Labs (LTspice Lab 1 & Lab 2) & Common MCQ Traps
- * 25 High-Yield MCQs (IDs 126–150)
- * Exact answer distribution: 7 A, 6 B, 6 C, 6 D (max consecutive streak <= 2)
+ * 20 High-Yield Conceptual & Lab-Trap MCQs (IDs 118–137)
+ * Exact answer distribution: 5 A, 5 B, 5 C, 5 D (max consecutive streak <= 1)
+ * All questions here are self-contained simulation/concept/trap questions without unnecessary images.
  */
 export const SIM_TRAPS_MCQS: McqQuestion[] = [
   {
-    id: 126,
+    id: 118,
     lab: 'Simulations & Traps',
     topic: 'LTspice Lab 1 — DC Inverting Amp',
-    question: 'In LTspice Lab 1 (Exp. 1: DC Inverting Amplifier), $V_{in} = +5\\text{ V}$, $R_{in} = 1\\text{ k}\\Omega$, and $R_F = 2\\text{ k}\\Omega$. What are the voltage gain $A_v$ and output voltage $V_{out}$?',
+    question: 'In LTspice Lab 1 (DC Inverting Amplifier), $V_{in} = +5\\text{ V}$, $R_{in} = 1\\text{ k}\\Omega$, and $R_F = 2\\text{ k}\\Omega$. What are the voltage gain $A_v$ and output voltage $V_{out}$?',
     options: {
       A: '$A_v = -2$, $V_{out} = -10\\text{ V}$',
       B: '$A_v = +2$, $V_{out} = +10\\text{ V}$',
@@ -21,10 +22,10 @@ export const SIM_TRAPS_MCQS: McqQuestion[] = [
     explanation: 'For an inverting amplifier, $A_v = -R_F / R_{in} = -2\\text{ k}\\Omega / 1\\text{ k}\\Omega = -2$, so $V_{out} = -2 \\times (+5\\text{ V}) = -10\\text{ V}$.',
   },
   {
-    id: 127,
+    id: 119,
     lab: 'Simulations & Traps',
     topic: 'LTspice Lab 1 — AC Inverting Amp',
-    question: 'In LTspice Lab 1 (Exp. 2: AC Inverting Amplifier), a $3\\text{ V}$ peak ($1\\text{ kHz}$) sine wave drives an inverting amplifier with $A_v = -2$. What are the output peak amplitude and phase shift?',
+    question: 'In LTspice Lab 1 (AC Inverting Amplifier), a $3\\text{ V}$ peak ($1\\text{ kHz}$) sine wave drives an inverting amplifier with $A_v = -2$. What are the output peak amplitude and phase shift?',
     options: {
       A: '$3\\text{ V}$ peak, $0^\\circ$ phase shift',
       B: '$6\\text{ V}$ peak, $0^\\circ$ phase shift',
@@ -35,10 +36,10 @@ export const SIM_TRAPS_MCQS: McqQuestion[] = [
     explanation: 'With $A_v = -2$, a $3\\text{ V}$ peak sine wave produces a $6\\text{ V}$ peak output that is inverted ($180^\\circ$ phase shift relative to the input).',
   },
   {
-    id: 128,
+    id: 120,
     lab: 'Simulations & Traps',
     topic: 'LTspice Lab 1 — Summing Amp',
-    question: 'In LTspice Lab 1 (Exp. 3a: AC Summing Amplifier), three $3\\text{ V}$ peak ($1\\text{ kHz}$) in-phase inputs are applied through $R_1 = R_2 = R_3 = R_F = 1\\text{ k}\\Omega$. What is $V_{out,\\text{peak}}$?',
+    question: 'In LTspice Lab 1 (AC Summing Amplifier), three $3\\text{ V}$ peak ($1\\text{ kHz}$) in-phase inputs are applied through $R_1 = R_2 = R_3 = R_F = 1\\text{ k}\\Omega$. What is $V_{out,\\text{peak}}$?',
     options: {
       A: '$+9\\text{ V}$ (in phase)',
       B: '$-3\\text{ V}$ (inverted)',
@@ -49,10 +50,10 @@ export const SIM_TRAPS_MCQS: McqQuestion[] = [
     explanation: 'With equal resistors ($R_F/R_k = 1$), the inverting summer outputs $V_{out,\\text{peak}} = -(3 + 3 + 3) = -9\\text{ V}$ (inverted).',
   },
   {
-    id: 129,
+    id: 121,
     lab: 'Simulations & Traps',
     topic: 'LTspice Lab 1 — Mixed-Freq Summer',
-    question: 'In LTspice Lab 1 (Exp. 3b), one $30\\text{ kHz}$ sine wave and two $1\\text{ kHz}$ sine waves ($3\\text{ V}$ peak each) are applied to the 3-input summing amplifier. What does the output waveform contain?',
+    question: 'In LTspice Lab 1, one $30\\text{ kHz}$ sine wave and two $1\\text{ kHz}$ sine waves ($3\\text{ V}$ peak each) are applied to the 3-input summing amplifier. What does the output waveform contain?',
     options: {
       A: 'Only the $30\\text{ kHz}$ signal because low frequencies are blocked',
       B: 'All three frequency components superimposed (a $30\\text{ kHz}$ ripple riding on the summed $1\\text{ kHz}$ wave)',
@@ -63,7 +64,7 @@ export const SIM_TRAPS_MCQS: McqQuestion[] = [
     explanation: 'By linear superposition, the summing amplifier adds all inputs instantaneously, so the output contains all three frequency components ($30\\text{ kHz}$ plus both $1\\text{ kHz}$ signals).',
   },
   {
-    id: 130,
+    id: 122,
     lab: 'Simulations & Traps',
     topic: 'LTspice Lab 1 — Output Swing Limit',
     question: 'Does the maximum undistorted sine-wave output swing of an op-amp amplifier vary with its closed-loop gain?',
@@ -77,7 +78,7 @@ export const SIM_TRAPS_MCQS: McqQuestion[] = [
     explanation: 'Simulation Lab 1 Solved Q1: Max undistorted output swing is determined by supply saturation ($\\pm V_{SAT} \\approx \\pm 13\\text{–}14\\text{ V}$) and slew rate, NOT closed-loop gain.',
   },
   {
-    id: 131,
+    id: 123,
     lab: 'Simulations & Traps',
     topic: 'LTspice Lab 1 — Polarity Rules',
     question: 'What is the input-to-output voltage polarity and phase relationship for an inverting amplifier compared to a noninverting amplifier?',
@@ -91,7 +92,7 @@ export const SIM_TRAPS_MCQS: McqQuestion[] = [
     explanation: 'Simulation Lab 1 Solved Q2: An inverting amplifier has opposite polarity ($180^\\circ$ phase shift), whereas a noninverting amplifier preserves polarity ($0^\\circ$ phase shift).',
   },
   {
-    id: 132,
+    id: 124,
     lab: 'Simulations & Traps',
     topic: 'LTspice Lab 1 — Gain Formulas',
     question: 'Which pair correctly states the closed-loop voltage gain formulas in terms of $R_F$ and $R_{in}$?',
@@ -105,7 +106,7 @@ export const SIM_TRAPS_MCQS: McqQuestion[] = [
     explanation: 'Simulation Lab 1 Solved Q3: Inverting gain is $A_v = -R_F / R_{in}$, and noninverting gain is $A_v = 1 + R_F / R_{in}$.',
   },
   {
-    id: 133,
+    id: 125,
     lab: 'Simulations & Traps',
     topic: 'LTspice Lab 1 — Summer as Subtractor',
     question: 'Under what condition does an op-amp summing circuit operate as a subtractor?',
@@ -119,21 +120,7 @@ export const SIM_TRAPS_MCQS: McqQuestion[] = [
     explanation: 'Simulation Lab 1 Solved Q6: A summer acts as a subtractor when opposite-polarity ($180^\\circ$-out-of-phase) inputs are summed, or when signals drive both $(-)$ and $(+)$ terminals.',
   },
   {
-    id: 134,
-    lab: 'Simulations & Traps',
-    topic: 'LTspice Lab 2 — Transient Pulse',
-    question: 'In LTspice Lab 2 (Transient Pulse / Slew Rate simulation), what resistor values and closed-loop gain are configured?',
-    options: {
-      A: '$R_1 = 100\\ \\Omega$, $R_2 = 100\\text{ k}\\Omega$ (Gain $= -1000$)',
-      B: '$R_1 = 1\\text{ k}\\Omega$, $R_2 = 10\\text{ k}\\Omega$ (Gain $= -10$)',
-      C: '$R_1 = 1\\text{ k}\\Omega$, $R_2 = 2\\text{ k}\\Omega$ (Gain $= -2$)',
-      D: '$R_1 = 2.2\\text{ k}\\Omega$, $R_2 = 1\\text{ k}\\Omega$ (Gain $= -0.45$)',
-    },
-    correct: 'B',
-    explanation: 'Lab 2 Simulation uses $R_1 = 1\\text{ k}\\Omega$ and $R_2 = 10\\text{ k}\\Omega$ (inverting gain $= -10$), matching the Lab 1 slew-rate test circuit.',
-  },
-  {
-    id: 135,
+    id: 126,
     lab: 'Simulations & Traps',
     topic: 'LTspice Lab 2 — Simulation Command',
     question: 'In LTspice Lab 2, the pulse source is `PULSE(0 1 0 0n 0n 5u 10u)` with transient directive `.tran 30u`. How many complete pulse cycles are simulated?',
@@ -147,21 +134,7 @@ export const SIM_TRAPS_MCQS: McqQuestion[] = [
     explanation: 'In `PULSE(0 1 0 0n 0n 5u 10u)`, the pulse width is $5\\ \\mu\\text{s}$ and the period is $10\\ \\mu\\text{s}$. Running `.tran 30u` simulates $30\\ \\mu\\text{s} / 10\\ \\mu\\text{s} = 3$ full cycles.',
   },
   {
-    id: 136,
-    lab: 'Simulations & Traps',
-    topic: 'LTspice Lab 2 — Bypass Capacitors',
-    question: 'What value of power-supply bypass capacitors is used on the $\\pm 15\\text{ V}$ rails in the LTspice Lab 2 slew-rate simulation (and Lab 1 Figs. 31-6 & 31-7)?',
-    options: {
-      A: '$30\\text{ pF}$',
-      B: '$10\\ \\mu\\text{F}$',
-      C: '$100\\ \\mu\\text{F}$',
-      D: '$1\\ \\mu\\text{F}$',
-    },
-    correct: 'D',
-    explanation: 'Both the Lab 2 simulation table and Lab 1 schematics (Figs. 31-6 and 31-7) use $1\\ \\mu\\text{F}$ bypass capacitors on the $+15\\text{ V}$ (pin 7) and $-15\\text{ V}$ (pin 4) supply rails.',
-  },
-  {
-    id: 137,
+    id: 127,
     lab: 'Simulations & Traps',
     topic: 'LTspice Lab 2 — Main Observation',
     question: 'Even though the LTspice Lab 2 pulse input has $0\\text{ ns}$ rise and fall times (`0n 0n`), what is the main observation at the op-amp output?',
@@ -175,7 +148,7 @@ export const SIM_TRAPS_MCQS: McqQuestion[] = [
     explanation: 'Despite an ideal $0\\text{ ns}$ input step, the op amp’s finite slew rate (caused by charging internal $C_C$) forces the output to ramp linearly rather than change instantaneously.',
   },
   {
-    id: 138,
+    id: 128,
     lab: 'Simulations & Traps',
     topic: 'Common MCQ Trap — Units',
     question: 'Which option pairs Slew Rate ($S_R$) and Power Bandwidth ($f_{\\max}$) with their CORRECT standard measurement units?',
@@ -189,21 +162,7 @@ export const SIM_TRAPS_MCQS: McqQuestion[] = [
     explanation: 'Common MCQ Trap: Slew rate is a rate of voltage change measured in $\\text{V}/\\mu\\text{s}$, while power bandwidth is a frequency measured in $\\text{Hz}$ (or $\\text{kHz}$).',
   },
   {
-    id: 139,
-    lab: 'Simulations & Traps',
-    topic: 'Common MCQ Trap — Bias vs Offset',
-    question: 'A student confuses input bias current ($I_B$) with input offset current ($I_{OS}$). Which rule from the revision sheet keeps them straight?',
-    options: {
-      A: '$I_B$ is the difference; $I_{OS}$ is the average',
-      B: '$I_B$ is the average of the two base currents ($500\\text{ nA}$ max); $I_{OS}$ is their difference ($20\\text{ nA}$ max)',
-      C: '$I_B$ is measured in $\\text{mV}$; $I_{OS}$ is measured in $\\text{nA}$',
-      D: '$I_B$ is always smaller than $I_{OS}$',
-    },
-    correct: 'B',
-    explanation: 'Common MCQ Trap: Input bias current is the AVERAGE $(I_{B1}+I_{B2})/2$ ($500\\text{ nA}$ max), while input offset current is the DIFFERENCE $|I_{B1}-I_{B2}|$ ($20\\text{ nA}$ max).',
-  },
-  {
-    id: 140,
+    id: 129,
     lab: 'Simulations & Traps',
     topic: 'Common MCQ Trap — Output Stage',
     question: 'Which statement is a FALSE trap frequently tested on 741 internal architecture exams?',
@@ -211,16 +170,16 @@ export const SIM_TRAPS_MCQS: McqQuestion[] = [
       A: 'The 741 final output stage ($Q_9, Q_{10}$) is a common-emitter amplifier',
       B: 'The 741 input stage ($Q_1, Q_2$) is a differential amplifier',
       C: 'The 741 uses active transistor loading ($Q_3, Q_4$ and $Q_{11}$)',
-      D: 'The 741 internal compensation capacitor is approximately $30\\text{ pF}$',
+      D: 'The 741 internal compensation capacitor $C_C$ stabilizes frequency response',
     },
     correct: 'A',
     explanation: 'MCQ Trap: $Q_6$ is the common-emitter driver, but the 741 output stage ($Q_9, Q_{10}$) is a Class-B push-pull EMITTER FOLLOWER—NOT common-emitter.',
   },
   {
-    id: 141,
+    id: 130,
     lab: 'Simulations & Traps',
     topic: 'Common MCQ Trap — VOS Definition',
-    question: 'When measuring offset in Fig. 31-6a (Gain $= 1000$), the oscilloscope reads $V_{out} = 2\\text{ V}$ DC. What is the op amp’s input offset voltage $V_{OS}$?',
+    question: 'When measuring input offset voltage using a closed-loop gain of $1000$ ($R_f = 100\\text{ k}\\Omega, R_{in} = 100\\ \\Omega$), the oscilloscope reads $V_{out} = 2\\text{ V}$ DC. What is the op amp’s input offset voltage $V_{OS}$?',
     options: {
       A: '$2\\text{ V}$',
       B: '$2000\\text{ V}$',
@@ -231,49 +190,21 @@ export const SIM_TRAPS_MCQS: McqQuestion[] = [
     explanation: 'Trap check: $V_{OS}$ is NOT the output offset voltage ($2\\text{ V}$); it is the input voltage required to null it: $V_{OS} \\approx V_{out} / 1000 = 2\\text{ V} / 1000 = 2\\text{ mV}$.',
   },
   {
-    id: 142,
+    id: 131,
     lab: 'Simulations & Traps',
     topic: 'Common MCQ Trap — Impedance Mix-Up',
     question: 'Which basic Lab 2 circuit has ideal $Z_{in} = 0\\ \\Omega$ and $Z_{out} = \\infty$, and why is it easily confused with a V-to-I converter?',
     options: {
-      A: 'Current Amplifier ($0/\\infty$); both drive a floating load as a current source ($Z_{out} = \\infty$), but V-to-I has $Z_{in} = \\infty$ while Current Amp has $Z_{in} = 0$',
-      B: 'Voltage Amplifier ($\\infty/0$); both have $Z_{in} = 0$',
+      A: 'Voltage Amplifier ($\\infty/0$); both have $Z_{in} = 0$',
+      B: 'Current Amplifier ($0/\\infty$); both drive a floating load as a current source ($Z_{out} = \\infty$), but V-to-I has $Z_{in} = \\infty$ while Current Amp has $Z_{in} = 0$',
       C: 'Current-to-Voltage Converter ($0/0$); both have $Z_{out} = \\infty$',
       D: 'Active Peak Detector; both require a $100\\ \\mu\\text{F}$ capacitor',
     },
-    correct: 'A',
+    correct: 'B',
     explanation: 'Current Amplifier ($0/\\infty$) and V-to-I ($\\infty/\\infty$) both output a constant current ($Z_{out} = \\infty$), but differ at the input: Current Amp senses current ($Z_{in}=0$), V-to-I senses voltage ($Z_{in}=\\infty$).',
   },
   {
-    id: 143,
-    lab: 'Simulations & Traps',
-    topic: 'Common MCQ Trap — Potentiometer Values',
-    question: 'Which pair correctly matches the two potentiometer values used in the laboratory manual?',
-    options: {
-      A: 'Offset-null pot $= 1\\text{ k}\\Omega$; Active limiter pot $= 5\\text{ k}\\Omega$',
-      B: 'Offset-null pot $= 100\\text{ k}\\Omega$; Active limiter pot $= 10\\text{ k}\\Omega$',
-      C: 'Offset-null pot $= 5\\text{ k}\\Omega$; Active limiter pot $= 1\\text{ k}\\Omega$',
-      D: 'Both offset-null and limiter pots are $2.2\\text{ k}\\Omega$',
-    },
-    correct: 'C',
-    explanation: 'From the Cheat Sheet "Key Values to Memorize": Offset-null potentiometer $= 5\\text{ k}\\Omega$ (Lab 1), and Active limiter (and comparator) potentiometer $= 1\\text{ k}\\Omega$ (Lab 3).',
-  },
-  {
-    id: 144,
-    lab: 'Simulations & Traps',
-    topic: 'Common MCQ Trap — Capacitor Values',
-    question: 'Match the three key capacitor values from the revision sheet to their correct roles:',
-    options: {
-      A: '$30\\text{ pF}$ = peak detector; $10\\ \\mu\\text{F}$ = internal compensation; $100\\ \\mu\\text{F}$ = bypass',
-      B: '$30\\text{ pF}$ = internal compensation $C_C$; $10\\ \\mu\\text{F}$ = DC bias ripple filter; $100\\ \\mu\\text{F}$ = active peak detector',
-      C: '$30\\text{ pF}$ = supply bypass; $10\\ \\mu\\text{F}$ = active peak detector; $100\\ \\mu\\text{F}$ = internal $C_C$',
-      D: '$30\\text{ pF}$ = clamper; $10\\ \\mu\\text{F}$ = supply bypass; $100\\ \\mu\\text{F}$ = ripple filter',
-    },
-    correct: 'B',
-    explanation: 'Exact lab capacitor roles: $30\\text{ pF}$ = internal 741 compensation capacitor $C_C$; $10\\ \\mu\\text{F}$ (with $100\\text{ k}\\Omega$) = DC ripple filter (Lab 1); $100\\ \\mu\\text{F}$ = active peak detector (Lab 3); $1\\ \\mu\\text{F}$ = supply bypass.',
-  },
-  {
-    id: 145,
+    id: 132,
     lab: 'Simulations & Traps',
     topic: 'Common MCQ Trap — Power Bandwidth',
     question: 'Which change will INCREASE the power bandwidth $f_{\\max}$ of an op-amp circuit?',
@@ -287,12 +218,12 @@ export const SIM_TRAPS_MCQS: McqQuestion[] = [
     explanation: 'Since $f_{\\max} = S_R / (2\\pi V_p)$, power bandwidth increases when either $V_p$ is reduced or $S_R$ is increased.',
   },
   {
-    id: 146,
+    id: 133,
     lab: 'Simulations & Traps',
     topic: 'Common MCQ Trap — Diode Drop',
     question: 'A student predicts that an active half-wave rectifier with a $100\\text{ mV}$ peak sine input will output $0\\text{ V}$ because $100\\text{ mV} < 0.7\\text{ V}$. Why is this wrong?',
     options: {
-      A: 'Because a 1N914 diode has zero forward drop even without an op amp',
+      A: 'Because a diode has zero forward drop even without an op amp',
       B: 'Because the op amp’s open-loop gain divides the $0.7\\text{ V}$ barrier down to $\\approx 7\\ \\mu\\text{V}$, so $100\\text{ mV}$ rectifies cleanly to $100\\text{ mV}$ peak',
       C: 'Because the op amp adds $+0.7\\text{ V}$ to the load voltage',
       D: 'Because the circuit operates open-loop and saturates at $+14\\text{ V}$',
@@ -301,7 +232,7 @@ export const SIM_TRAPS_MCQS: McqQuestion[] = [
     explanation: 'Trap check: The $0.7\\text{ V}$ loss only applies to a PASSIVE diode circuit. Inside an active op-amp loop, the effective threshold is $0.7\\text{ V} / A_{OL} \\approx 7\\ \\mu\\text{V}$.',
   },
   {
-    id: 147,
+    id: 134,
     lab: 'Simulations & Traps',
     topic: 'Common MCQ Trap — Clipper vs Clamper',
     question: 'A waveform enters a circuit with $\\pm 5\\text{ V}$ ($10\\text{ V}_{\\text{p-p}}$) and exits swinging from $0\\text{ V}$ to $+10\\text{ V}$ ($10\\text{ V}_{\\text{p-p}}$). Which circuit produced this?',
@@ -315,7 +246,7 @@ export const SIM_TRAPS_MCQS: McqQuestion[] = [
     explanation: 'The peak-to-peak amplitude ($10\\text{ V}_{\\text{p-p}}$) is preserved while the DC level shifts upward so the negative peak touches $0\\text{ V}$ ($0 \\to +2V_p$). That is an active positive clamper.',
   },
   {
-    id: 148,
+    id: 135,
     lab: 'Simulations & Traps',
     topic: 'Common MCQ Trap — Instrument Mapping',
     question: 'Which pair correctly maps the two electronic instrument applications from Experiment 33?',
@@ -326,10 +257,10 @@ export const SIM_TRAPS_MCQS: McqQuestion[] = [
       D: 'Both Electronic Voltmeter and Ammeter use an open-loop comparator',
     },
     correct: 'A',
-    explanation: 'An electronic voltmeter needs $Z_{in} = \\infty$ (V-to-I converter, Fig. 33-5) to avoid parallel loading; an electronic ammeter needs $Z_{in} = 0$ (I-to-V converter, Fig. 33-6) to avoid series loading.',
+    explanation: 'An electronic voltmeter needs $Z_{in} = \\infty$ (V-to-I converter) to avoid parallel loading; an electronic ammeter needs $Z_{in} = 0$ (I-to-V converter) to avoid series loading.',
   },
   {
-    id: 149,
+    id: 136,
     lab: 'Simulations & Traps',
     topic: 'LTspice Lab 1 — Verification',
     question: 'In LTspice Lab 1, do the measured DC ($V_{out} = -10\\text{ V}$ for $V_{in} = +5\\text{ V}$) and AC ($6\\text{ V}$ peak, $180^\\circ$ shift for $3\\text{ V}$ peak) results support the theoretical inverting gain formula?',
@@ -343,17 +274,17 @@ export const SIM_TRAPS_MCQS: McqQuestion[] = [
     explanation: 'Simulation Lab 1 Solved Q4 & Q5 confirm that both DC ($-10\\text{ V}/+5\\text{ V} = -2$) and AC ($6\\text{ V}/3\\text{ V} = 2$, $180^\\circ$ phase shift) results match $A_v = -R_F / R_{in}$.',
   },
   {
-    id: 150,
+    id: 137,
     lab: 'Simulations & Traps',
     topic: 'Common MCQ Trap — Peak Detector Requirement',
-    question: 'If the $100\\ \\mu\\text{F}$ capacitor is accidentally removed from the active peak detector (Fig. 34-7b), what does the output immediately revert to?',
+    question: 'If the $100\\ \\mu\\text{F}$ capacitor is accidentally removed from an active peak detector, what does the output immediately revert to?',
     options: {
-      A: 'A positive half-wave rectified waveform across the $10\\text{ k}\\Omega$ load resistor',
-      B: 'A $0$ to $+2V_p$ clamped sine wave',
+      A: 'A $0$ to $+2V_p$ clamped sine wave',
+      B: 'A positive half-wave rectified waveform across the load resistor',
       C: 'A $\\pm V_{SAT}$ square wave',
       D: 'A constant $0\\text{ V}$ DC line',
     },
-    correct: 'A',
-    explanation: 'A peak detector requires the capacitor across $R_L$ to store the peak as DC; removing it leaves the underlying active half-wave rectifier (Fig. 34-7a).',
+    correct: 'B',
+    explanation: 'A peak detector requires the capacitor across $R_L$ to store the peak as DC; removing it leaves the underlying active half-wave rectifier.',
   },
 ];

@@ -2,12 +2,13 @@ import { McqQuestion } from '../types/mcq';
 
 /**
  * Lab 2 (Experiment 33) — Basic Op Amp Circuits
- * 40 High-Yield MCQs (IDs 41–80)
+ * 40 High-Yield Conceptual & Figure-Based MCQs (IDs 36–75)
  * Exact answer distribution: 10 A, 10 B, 10 C, 10 D (max consecutive streak <= 2)
+ * Figures attached ONLY to questions that require inspecting the schematic to answer.
  */
 export const LAB2_MCQS: McqQuestion[] = [
   {
-    id: 41,
+    id: 36,
     lab: 'Lab 2: Basic Circuits',
     topic: 'LM741 Pinout',
     question: 'On a standard 8-pin DIP LM741 package, which pin is the inverting input ($-$) and which pin is the noninverting input ($+$)?',
@@ -21,7 +22,7 @@ export const LAB2_MCQS: McqQuestion[] = [
     explanation: 'On the LM741 8-pin DIP: Pin 2 is the inverting input ($-$) and Pin 3 is the noninverting input ($+$).',
   },
   {
-    id: 42,
+    id: 37,
     lab: 'Lab 2: Basic Circuits',
     topic: 'LM741 Pinout',
     question: 'Which pins of the 8-pin DIP LM741 connect to the dual power supplies ($-15\\text{ V}$ and $+15\\text{ V}$)?',
@@ -35,7 +36,7 @@ export const LAB2_MCQS: McqQuestion[] = [
     explanation: 'On the LM741, Pin 4 connects to the negative supply ($-V_{EE} = -15\\text{ V}$) and Pin 7 connects to the positive supply ($+V_{CC} = +15\\text{ V}$).',
   },
   {
-    id: 43,
+    id: 38,
     lab: 'Lab 2: Basic Circuits',
     topic: 'LM741 Pinout',
     question: 'On the 8-pin DIP LM741, what are the functions of Pin 6 and Pin 8 respectively?',
@@ -49,7 +50,7 @@ export const LAB2_MCQS: McqQuestion[] = [
     explanation: 'Pin 6 is the op-amp output terminal, and Pin 8 is internally unconnected (NC — No Connection).',
   },
   {
-    id: 44,
+    id: 39,
     lab: 'Lab 2: Basic Circuits',
     topic: 'LM741 Pinout',
     question: 'Which pair of pins on an 8-pin DIP LM741 is dedicated to Offset Null adjustment?',
@@ -63,7 +64,7 @@ export const LAB2_MCQS: McqQuestion[] = [
     explanation: 'Pins 1 and 5 are the Offset Null pins of the LM741, across which a $5\\text{ k}\\Omega$ potentiometer is connected in Lab 1.',
   },
   {
-    id: 45,
+    id: 40,
     lab: 'Lab 2: Basic Circuits',
     topic: 'Negative Feedback Topologies',
     question: 'How many basic negative-feedback op-amp circuit types are covered in Experiment 33, and what distinguishes them?',
@@ -77,10 +78,10 @@ export const LAB2_MCQS: McqQuestion[] = [
     explanation: 'Experiment 33 covers four basic negative-feedback configurations (Voltage Amplifier, V-to-I Converter, I-to-V Converter, and Current Amplifier) with different effects on $Z_{in}$ and $Z_{out}$.',
   },
   {
-    id: 46,
+    id: 41,
     lab: 'Lab 2: Basic Circuits',
     topic: 'Voltage Amplifier',
-    question: 'In the noninverting voltage amplifier (Fig. 33-1), where are the input signal and negative feedback connected?',
+    question: 'In a noninverting op-amp voltage amplifier, where are the input signal and negative feedback connected?',
     options: {
       A: 'Input to inverting ($-$); negative feedback to noninverting ($+$)',
       B: 'Input to noninverting ($+$); negative feedback to inverting ($-$)',
@@ -91,10 +92,12 @@ export const LAB2_MCQS: McqQuestion[] = [
     explanation: 'In a noninverting voltage amplifier, the input voltage $v_{in}$ drives the noninverting ($+$) terminal, while the $R_2/R_1$ voltage divider applies negative feedback to the inverting ($-$) terminal.',
   },
   {
-    id: 47,
+    id: 42,
     lab: 'Lab 2: Basic Circuits',
     topic: 'Voltage Amplifier',
-    question: 'What is the closed-loop voltage gain formula and phase relationship of the noninverting voltage amplifier (Fig. 33-1)?',
+    question: 'For the voltage amplifier schematic in Fig. 33-1, what is the closed-loop voltage gain formula and phase relationship?',
+    figure: '/assets/figures/fig-33-1.png',
+    figureCaption: 'Fig. 33-1 · Voltage amplifier',
     options: {
       A: '$A_v = -R_2 / R_1$; $180^\\circ$ out of phase',
       B: '$A_v = R_2 / R_1$; $90^\\circ$ phase shift',
@@ -102,10 +105,10 @@ export const LAB2_MCQS: McqQuestion[] = [
       D: '$A_v = 1 + R_2 / R_1$; in phase ($0^\\circ$ phase difference)',
     },
     correct: 'D',
-    explanation: 'For the noninverting voltage amplifier, $A_v = v_{out}/v_{in} = 1 + R_2/R_1$, which is positive and keeps the output in phase ($0^\\circ$ shift) with the input.',
+    explanation: 'In Fig. 33-1, $R_2$ is the feedback resistor and $R_1$ goes to ground, giving $A_v = v_{out}/v_{in} = 1 + R_2/R_1$ with $0^\\circ$ phase shift.',
   },
   {
-    id: 48,
+    id: 43,
     lab: 'Lab 2: Basic Circuits',
     topic: 'Voltage Amplifier',
     question: 'What are the ideal input impedance ($Z_{in}$) and ideal output impedance ($Z_{out}$) of a voltage amplifier?',
@@ -120,7 +123,7 @@ export const LAB2_MCQS: McqQuestion[] = [
     trapNote: 'Memorize the pairs: Voltage Amp ($\\infty/0$), V-to-I ($\\infty/\\infty$), I-to-V ($0/0$), Current Amp ($0/\\infty$).',
   },
   {
-    id: 49,
+    id: 44,
     lab: 'Lab 2: Basic Circuits',
     topic: 'Voltage Amplifier',
     question: 'Why does an ideal voltage amplifier maintain a stable voltage gain even when driving very small load resistors $R_L$?',
@@ -134,10 +137,10 @@ export const LAB2_MCQS: McqQuestion[] = [
     explanation: 'Zero output impedance ($Z_{out} = 0$) means no internal voltage drop occurs across the output stage, so gain remains constant even for small resistive loads.',
   },
   {
-    id: 50,
+    id: 45,
     lab: 'Lab 2: Basic Circuits',
     topic: 'Voltage Amplifier',
-    question: 'According to the Experiment 33 manual, under what condition does a practical 741 noninverting voltage amplifier approach ideal impedances ($Z_{in}$ in megohms, $Z_{out}$ in fractions of an ohm)?',
+    question: 'According to Experiment 33, under what condition does a practical 741 noninverting voltage amplifier approach ideal impedances ($Z_{in}$ in megohms, $Z_{out}$ in fractions of an ohm)?',
     options: {
       A: 'When $R_L < 10\\ \\Omega$',
       B: 'When $A_{CL} > A_{OL}$',
@@ -145,10 +148,10 @@ export const LAB2_MCQS: McqQuestion[] = [
       D: 'When the ratio $A_{OL} / A_{CL}$ is greater than $1000$',
     },
     correct: 'D',
-    explanation: 'The handout explicitly notes that with a 741, if $A_{OL} / A_{CL} > 1000$, the input impedance reaches megohms and the output impedance drops to fractions of an ohm.',
+    explanation: 'Experiment 33 notes that with a 741, if $A_{OL} / A_{CL} > 1000$, the input impedance reaches megohms and the output impedance drops to fractions of an ohm.',
   },
   {
-    id: 51,
+    id: 46,
     lab: 'Lab 2: Basic Circuits',
     topic: 'Voltage Amplifier',
     question: 'What is the practical benefit of infinite (very high) input impedance in a voltage amplifier?',
@@ -162,10 +165,12 @@ export const LAB2_MCQS: McqQuestion[] = [
     explanation: 'An ideally infinite $Z_{in}$ draws negligible current from the signal source, ensuring the amplifier does not load down the driving circuit.',
   },
   {
-    id: 52,
+    id: 47,
     lab: 'Lab 2: Basic Circuits',
     topic: 'Voltage-to-Current Converter',
-    question: 'Which equation gives the output current of the Voltage-to-Current (V-to-I) converter in Fig. 33-2?',
+    question: 'For the Voltage-to-Current (V-to-I) converter shown in Fig. 33-2, which equation gives the load current $i_{out}$?',
+    figure: '/assets/figures/fig-33-2.png',
+    figureCaption: 'Fig. 33-2 · Voltage-to-current converter',
     options: {
       A: '$i_{out} = v_{in} \\times R$',
       B: '$i_{out} = v_{in} / R_L$',
@@ -173,10 +178,10 @@ export const LAB2_MCQS: McqQuestion[] = [
       D: '$i_{out} = (1 + R_2/R_1) v_{in}$',
     },
     correct: 'C',
-    explanation: 'In the V-to-I converter, negative feedback holds the voltage across $R$ equal to $v_{in}$, so $i_{out} = v_{in} / R$, independent of $R_L$.',
+    explanation: 'In Fig. 33-2, negative feedback holds the voltage across $R$ equal to $v_{in}$, so $i_{out} = v_{in} / R$, independent of the floating load $R_L$.',
   },
   {
-    id: 53,
+    id: 48,
     lab: 'Lab 2: Basic Circuits',
     topic: 'Voltage-to-Current Converter',
     question: 'What are the ideal input and output impedances of a Voltage-to-Current (V-to-I) converter?',
@@ -190,10 +195,10 @@ export const LAB2_MCQS: McqQuestion[] = [
     explanation: 'A V-to-I converter senses voltage ($Z_{in} = \\infty$) and delivers an ideal current source output ($Z_{out} = \\infty$).',
   },
   {
-    id: 54,
+    id: 49,
     lab: 'Lab 2: Basic Circuits',
     topic: 'Voltage-to-Current Converter',
-    question: 'In the V-to-I converter (Fig. 33-2), if the load resistance $R_L$ changes (within op-amp voltage/current limits), what happens to the load current $i_{out}$?',
+    question: 'In a V-to-I converter, if the load resistance $R_L$ changes (within op-amp voltage/current limits), what happens to the load current $i_{out}$?',
     options: {
       A: '$i_{out}$ does not change because the output impedance approaches infinity',
       B: '$i_{out}$ decreases inversely with $R_L$',
@@ -204,10 +209,10 @@ export const LAB2_MCQS: McqQuestion[] = [
     explanation: 'Because $Z_{out} = \\infty$, the V-to-I converter acts as a constant-current source and forces $i_{out} = v_{in}/R$ regardless of changes in $R_L$ (within op-amp limits).',
   },
   {
-    id: 55,
+    id: 50,
     lab: 'Lab 2: Basic Circuits',
     topic: 'Voltage-to-Current Converter',
-    question: 'Where is the load resistor $R_L$ connected in the basic op-amp V-to-I converter of Fig. 33-2?',
+    question: 'Where is the load resistor $R_L$ connected in the basic op-amp V-to-I converter?',
     options: {
       A: 'Directly from the noninverting input to ground',
       B: 'Between the op-amp output and ground',
@@ -215,13 +220,13 @@ export const LAB2_MCQS: McqQuestion[] = [
       D: 'Across offset-null pins 1 and 5',
     },
     correct: 'C',
-    explanation: 'In Fig. 33-2, $R_L$ is a floating load connected in the feedback path between the op-amp output and the inverting input, with sense resistor $R$ from pin 2 to ground.',
+    explanation: '$R_L$ is a floating load connected in the feedback path between the op-amp output and the inverting input, with sense resistor $R$ from pin 2 to ground.',
   },
   {
-    id: 56,
+    id: 51,
     lab: 'Lab 2: Basic Circuits',
     topic: 'Electronic Voltmeter',
-    question: 'What is the primary practical application of the V-to-I converter highlighted in Experiment 33 (Fig. 33-5), and what is its outstanding advantage?',
+    question: 'What is the primary practical application of the V-to-I converter highlighted in Experiment 33, and what is its outstanding advantage?',
     options: {
       A: 'Electronic ammeter; near-zero input impedance avoids disturbing series current',
       B: 'Electronic voltmeter; extremely high input impedance prevents loading the measured circuit',
@@ -232,10 +237,10 @@ export const LAB2_MCQS: McqQuestion[] = [
     explanation: 'The V-to-I converter builds an electronic voltmeter whose outstanding advantage is extremely high $Z_{in}$, so it does not disturb the circuit whose voltage is being measured.',
   },
   {
-    id: 57,
+    id: 52,
     lab: 'Lab 2: Basic Circuits',
     topic: 'Voltage-to-Current Converter',
-    question: 'In the V-to-I converter (Fig. 33-5), what resistor value $R$ is required so that an input voltage of $1\\text{ V}$ produces an output current of $2\\text{ mA}$?',
+    question: 'In a V-to-I converter, what resistor value $R$ is required so that an input voltage of $1\\text{ V}$ produces an output current of $2\\text{ mA}$?',
     options: {
       A: '$500\\ \\Omega$',
       B: '$2\\text{ k}\\Omega$',
@@ -246,7 +251,7 @@ export const LAB2_MCQS: McqQuestion[] = [
     explanation: 'From $i_{out} = v_{in} / R$, we solve $R = v_{in} / i_{out} = 1\\text{ V} / 2\\text{ mA} = 500\\ \\Omega$ (Lab 2 Written Q3).',
   },
   {
-    id: 58,
+    id: 53,
     lab: 'Lab 2: Basic Circuits',
     topic: 'Voltage-to-Current Converter',
     question: 'If $v_{in} = 2\\text{ V}$ and $R = 1\\text{ k}\\Omega$ in a V-to-I converter, what is the ideal load current $i_{out}$?',
@@ -260,10 +265,10 @@ export const LAB2_MCQS: McqQuestion[] = [
     explanation: 'Using $i_{out} = v_{in} / R = 2\\text{ V} / 1\\text{ k}\\Omega = 2\\text{ mA}$ (direct example from Experiment 33).',
   },
   {
-    id: 59,
+    id: 54,
     lab: 'Lab 2: Basic Circuits',
     topic: 'Practical Limits',
-    question: 'Which of the following is NOT listed in the revision guide as a reason why measured V-to-I currents in Table 33-1 may differ from ideal values ($1\\text{–}10\\text{ mA}$)?',
+    question: 'In the V-to-I converter experiment, which factor does NOT cause measured currents to deviate from ideal values ($i_{out} = v_{in}/R$)?',
     options: {
       A: 'Resistor tolerance (actual $R$ differs from nominal)',
       B: 'Op-amp non-idealities ($V_{OS}$, $I_B$, finite $A_{OL}$, or output limits)',
@@ -274,10 +279,12 @@ export const LAB2_MCQS: McqQuestion[] = [
     explanation: 'The V-to-I converter contains no diode. Deviations from ideal currents come from resistor tolerance, op-amp non-idealities/limits, and meter/setting errors.',
   },
   {
-    id: 60,
+    id: 55,
     lab: 'Lab 2: Basic Circuits',
     topic: 'Voltage-to-Current Converter',
-    question: 'In Fig. 33-5 (electronic voltmeter test circuit), what happens if the load ammeter resistance becomes so large that $i_{out}(R_L + R)$ tries to exceed $\\pm V_{SAT}$?',
+    question: 'In the electronic voltmeter test circuit of Fig. 33-5, what happens if the ammeter resistance becomes so large that $i_{out}(R_L + R)$ tries to exceed $\\pm V_{SAT}$?',
+    figure: '/assets/figures/fig-33-5.png',
+    figureCaption: 'Fig. 33-5 · Electronic voltmeter using V-to-I converter',
     options: {
       A: 'The input impedance drops to $0\\ \\Omega$',
       B: 'The circuit automatically switches into a current amplifier',
@@ -285,13 +292,15 @@ export const LAB2_MCQS: McqQuestion[] = [
       D: 'The output current doubles to compensate',
     },
     correct: 'C',
-    explanation: 'The V-to-I output current remains independent of $R_L$ only as long as the op amp stays within its output voltage ($\\pm V_{SAT}$) and current limits.',
+    explanation: 'As seen in Fig. 33-5, the ammeter sits in the feedback loop; $i_{out}$ remains independent of its resistance only while the op amp stays within its output voltage ($\\pm V_{SAT}$) and current limits.',
   },
   {
-    id: 61,
+    id: 56,
     lab: 'Lab 2: Basic Circuits',
     topic: 'Current-to-Voltage Converter',
-    question: 'Which equation describes the ideal output voltage magnitude of a Current-to-Voltage (I-to-V) converter (Fig. 33-3)?',
+    question: 'For the Current-to-Voltage (I-to-V) converter shown in Fig. 33-3, which equation gives the ideal output voltage magnitude?',
+    figure: '/assets/figures/fig-33-3.png',
+    figureCaption: 'Fig. 33-3 · Current-to-voltage converter',
     options: {
       A: '$v_{out} = i_{in} / R$',
       B: '$v_{out} = (1 + R_2/R_1) i_{in}$',
@@ -299,10 +308,10 @@ export const LAB2_MCQS: McqQuestion[] = [
       D: '$v_{out} = R_L \\times i_{in}$',
     },
     correct: 'C',
-    explanation: 'All input current $i_{in}$ flows through feedback resistor $R$ while the inverting node is at virtual ground, giving $v_{out} = R \\times i_{in}$ (magnitude; inverted polarity at pin 6).',
+    explanation: 'In Fig. 33-3, all input current $i_{in}$ flows through feedback resistor $R$ while the inverting node is at virtual ground, giving $v_{out} = R \\times i_{in}$ (independent of $R_L$).',
   },
   {
-    id: 62,
+    id: 57,
     lab: 'Lab 2: Basic Circuits',
     topic: 'Current-to-Voltage Converter',
     question: 'What are the ideal input impedance ($Z_{in}$) and output impedance ($Z_{out}$) of a Current-to-Voltage (I-to-V) converter?',
@@ -316,10 +325,10 @@ export const LAB2_MCQS: McqQuestion[] = [
     explanation: 'An I-to-V converter has $Z_{in} = 0$ (virtual ground current sink) and $Z_{out} = 0$ (ideal voltage source output).',
   },
   {
-    id: 63,
+    id: 58,
     lab: 'Lab 2: Basic Circuits',
     topic: 'Virtual Ground',
-    question: 'Why is the approximate input impedance at the inverting input (pin 2) of the I-to-V converter (Fig. 33-6) equal to $0\\ \\Omega$?',
+    question: 'Why is the approximate input impedance at the inverting input (pin 2) of the I-to-V converter equal to $0\\ \\Omega$?',
     options: {
       A: 'Because negative feedback with pin 3 grounded holds the inverting input at virtual ground (a perfect current sink)',
       B: 'Because pin 2 is physically wired directly to chassis ground',
@@ -330,10 +339,10 @@ export const LAB2_MCQS: McqQuestion[] = [
     explanation: 'With the noninverting input grounded and negative feedback active, the inverting input is held at virtual ground ($\\approx 0\\text{ V}$), creating a near-zero input impedance.',
   },
   {
-    id: 64,
+    id: 59,
     lab: 'Lab 2: Basic Circuits',
     topic: 'Electronic Ammeter',
-    question: 'Why is the Current-to-Voltage converter (Fig. 33-6) ideal for building an electronic ammeter?',
+    question: 'Why is the Current-to-Voltage converter ideal for building an electronic ammeter?',
     options: {
       A: 'Its infinite input impedance prevents voltage loading in parallel',
       B: 'Its near-zero input impedance lets it be placed in series without disturbing the circuit current being measured',
@@ -344,10 +353,12 @@ export const LAB2_MCQS: McqQuestion[] = [
     explanation: 'Ammeters are connected in series; the I-to-V converter’s near-zero $Z_{in}$ avoids altering the series current while outputting a proportional voltage $v_{out} = R \\times i_{in}$.',
   },
   {
-    id: 65,
+    id: 60,
     lab: 'Lab 2: Basic Circuits',
     topic: 'Current-to-Voltage Converter',
-    question: 'In Fig. 33-6 ($R = 1\\text{ k}\\Omega$), what is the ideal output voltage magnitude when the input current is $i_{in} = 5\\text{ mA}$?',
+    question: 'In the electronic ammeter circuit of Fig. 33-6, what is the ideal output voltage magnitude when the input current is $i_{in} = 5\\text{ mA}$?',
+    figure: '/assets/figures/fig-33-6.png',
+    figureCaption: 'Fig. 33-6 · Electronic ammeter using I-to-V converter',
     options: {
       A: '$0.5\\text{ V}$',
       B: '$2\\text{ V}$',
@@ -355,24 +366,24 @@ export const LAB2_MCQS: McqQuestion[] = [
       D: '$5\\text{ V}$ (with $-5\\text{ V}$ at pin 6 due to inversion)',
     },
     correct: 'D',
-    explanation: '$v_{out} = R \\times i_{in} = 1\\text{ k}\\Omega \\times 5\\text{ mA} = 5\\text{ V}$ magnitude ($-5\\text{ V}$ at pin 6 because current enters the inverting node).',
+    explanation: 'From Fig. 33-6, the feedback resistor is $R = 1\\text{ k}\\Omega$, so $v_{out} = R \\times i_{in} = 1\\text{ k}\\Omega \\times 5\\text{ mA} = 5\\text{ V}$ magnitude ($-5\\text{ V}$ at pin 6).',
   },
   {
-    id: 66,
+    id: 61,
     lab: 'Lab 2: Basic Circuits',
     topic: 'Current-to-Voltage Converter',
-    question: 'What feedback resistor change in Fig. 33-6 will produce an ideal output voltage of $2\\text{ V}$ for an input current of $1\\text{ mA}$?',
+    question: 'What feedback resistor value $R$ in an I-to-V converter produces an ideal output voltage magnitude of $2\\text{ V}$ for an input current of $1\\text{ mA}$?',
     options: {
-      A: 'Change $R$ to $500\\ \\Omega$',
-      B: 'Change $R$ to $2\\text{ k}\\Omega$',
-      C: 'Change $R$ to $200\\ \\Omega$',
-      D: 'Change $R$ to $10\\text{ k}\\Omega$',
+      A: '$500\\ \\Omega$',
+      B: '$2\\text{ k}\\Omega$',
+      C: '$200\\ \\Omega$',
+      D: '$10\\text{ k}\\Omega$',
     },
     correct: 'B',
     explanation: 'From $v_{out} = R \\times i_{in}$, we require $R = v_{out} / i_{in} = 2\\text{ V} / 1\\text{ mA} = 2\\text{ k}\\Omega$ (Lab 2 Written Q7).',
   },
   {
-    id: 67,
+    id: 62,
     lab: 'Lab 2: Basic Circuits',
     topic: 'Current-to-Voltage Converter',
     question: 'Because the I-to-V converter has an ideal output impedance of $Z_{out} = 0\\ \\Omega$, what happens to its output voltage when a small load resistance $R_L$ is connected?',
@@ -386,10 +397,12 @@ export const LAB2_MCQS: McqQuestion[] = [
     explanation: 'Zero output impedance means the I-to-V converter maintains $v_{out} = R \\times i_{in}$ regardless of how small the load resistance $R_L$ is (within op-amp limits).',
   },
   {
-    id: 68,
+    id: 63,
     lab: 'Lab 2: Basic Circuits',
     topic: 'Current Amplifier',
-    question: 'What is the closed-loop current gain equation of the op-amp Current Amplifier shown in Fig. 33-4?',
+    question: 'What is the closed-loop current gain equation for the op-amp Current Amplifier shown in Fig. 33-4?',
+    figure: '/assets/figures/fig-33-4.png',
+    figureCaption: 'Fig. 33-4 · Current amplifier',
     options: {
       A: '$A_i = \\dfrac{i_{out}}{i_{in}} = 1 + \\dfrac{R_2}{R_1}$',
       B: '$A_i = \\dfrac{i_{out}}{i_{in}} = \\dfrac{R_1}{R_2}$',
@@ -397,13 +410,13 @@ export const LAB2_MCQS: McqQuestion[] = [
       D: '$A_i = \\dfrac{i_{out}}{i_{in}} = R_2 \\times R_1$',
     },
     correct: 'A',
-    explanation: 'For the current amplifier of Fig. 33-4, the current divider in the feedback loop yields $A_i = i_{out}/i_{in} = 1 + R_2/R_1$.',
+    explanation: 'In Fig. 33-4, the current divider formed by $R_2$ and $R_1$ yields $A_i = i_{out}/i_{in} = 1 + R_2/R_1$.',
   },
   {
-    id: 69,
+    id: 64,
     lab: 'Lab 2: Basic Circuits',
     topic: 'Current Amplifier',
-    question: 'What are the ideal input impedance ($Z_{in}$) and output impedance ($Z_{out}$) of the op-amp Current Amplifier (Fig. 33-4)?',
+    question: 'What are the ideal input impedance ($Z_{in}$) and output impedance ($Z_{out}$) of an op-amp Current Amplifier?',
     options: {
       A: '$Z_{in} = \\infty$, $Z_{out} = 0$',
       B: '$Z_{in} = 0$, $Z_{out} = \\infty$',
@@ -414,10 +427,12 @@ export const LAB2_MCQS: McqQuestion[] = [
     explanation: 'A current amplifier accepts a current input without loading ($Z_{in} = 0$) and delivers an amplified constant current into any load ($Z_{out} = \\infty$).',
   },
   {
-    id: 70,
+    id: 65,
     lab: 'Lab 2: Basic Circuits',
     topic: 'Current Amplifier',
-    question: 'In Fig. 33-7, the current amplifier uses $R_2 = 10\\text{ k}\\Omega$ and $R_1 = 1\\text{ k}\\Omega$. What is its theoretical current gain $A_i$?',
+    question: 'Using the resistor values shown in the current-amplifier test circuit of Fig. 33-7, what is its theoretical current gain $A_i$?',
+    figure: '/assets/figures/fig-33-7.png',
+    figureCaption: 'Fig. 33-7 · Measuring current gain',
     options: {
       A: '$11$',
       B: '$10$',
@@ -425,27 +440,27 @@ export const LAB2_MCQS: McqQuestion[] = [
       D: '$1.1$',
     },
     correct: 'A',
-    explanation: '$A_i = 1 + R_2/R_1 = 1 + (10\\text{ k}\\Omega / 1\\text{ k}\\Omega) = 11$ (Lab 2 Written Q8).',
+    explanation: 'Reading Fig. 33-7, $R_2 = 10\\text{ k}\\Omega$ and $R_1 = 1\\text{ k}\\Omega$, so $A_i = 1 + R_2/R_1 = 1 + (10\\text{ k}\\Omega / 1\\text{ k}\\Omega) = 11$ (Lab 2 Written Q8).',
   },
   {
-    id: 71,
+    id: 66,
     lab: 'Lab 2: Basic Circuits',
     topic: 'Current Amplifier Limits',
-    question: 'In Fig. 33-7 ($A_i = 11$), an input current of $i_{in} = 4\\text{ mA}$ theoretically predicts $i_{out} = 44\\text{ mA}$. Why does the measured gain of a real 741C drop below $11$?',
+    question: 'In a 741C current amplifier with $A_i = 11$, an input current of $i_{in} = 4\\text{ mA}$ theoretically predicts $i_{out} = 44\\text{ mA}$. Why does the measured gain drop below $11$?',
     options: {
       A: 'Because virtual ground fails above $1\\text{ mA}$',
       B: 'Because $R_1$ overheats instantly at $4\\text{ mA}$',
       C: 'Because the 741 slew rate limits DC currents',
-      D: 'Because a real 741C internal current-limits near $\\sim 25\\text{ mA}$',
+      D: 'Because a real 741C internally current-limits near $\\sim 25\\text{ mA}$',
     },
     correct: 'D',
     explanation: 'While theoretical $i_{out} = 11 \\times 4\\text{ mA} = 44\\text{ mA}$, a real 741C output current-limits around $\\sim 25\\text{ mA}$, causing the actual measured current gain to drop below $11$.',
   },
   {
-    id: 72,
+    id: 67,
     lab: 'Lab 2: Basic Circuits',
     topic: 'Current Amplifier',
-    question: 'Why is the load resistor $R_L$ in the current amplifier (Fig. 33-4) connected as a floating load between the op-amp output and the $R_2/R_1$ feedback junction?',
+    question: 'Why is the load resistor $R_L$ in the op-amp current amplifier connected as a floating load between the op-amp output and the $R_2/R_1$ feedback junction?',
     options: {
       A: 'To ground the output node directly',
       B: 'To reduce the output impedance to $0\\ \\Omega$',
@@ -456,7 +471,7 @@ export const LAB2_MCQS: McqQuestion[] = [
     explanation: 'Placing $R_L$ in series with the feedback current divider makes the op amp force $i_{out} = (1 + R_2/R_1)i_{in}$ through $R_L$ regardless of $R_L$’s value ($Z_{out} = \\infty$).',
   },
   {
-    id: 73,
+    id: 68,
     lab: 'Lab 2: Basic Circuits',
     topic: 'Impedance Matrix',
     question: 'Which pair of basic op-amp circuits BOTH have an ideal input impedance of $Z_{in} = \\infty$?',
@@ -470,7 +485,7 @@ export const LAB2_MCQS: McqQuestion[] = [
     explanation: 'Both circuits that accept a VOLTAGE input—the Voltage Amplifier ($\\infty/0$) and the V-to-I Converter ($\\infty/\\infty$)—have ideal $Z_{in} = \\infty$.',
   },
   {
-    id: 74,
+    id: 69,
     lab: 'Lab 2: Basic Circuits',
     topic: 'Impedance Matrix',
     question: 'Which pair of basic op-amp circuits BOTH have an ideal input impedance of $Z_{in} = 0\\ \\Omega$?',
@@ -484,7 +499,7 @@ export const LAB2_MCQS: McqQuestion[] = [
     explanation: 'Both circuits that sense a CURRENT input—the I-to-V Converter ($0/0$) and the Current Amplifier ($0/\\infty$)—use an inverting virtual ground with ideal $Z_{in} = 0$.',
   },
   {
-    id: 75,
+    id: 70,
     lab: 'Lab 2: Basic Circuits',
     topic: 'Impedance Matrix',
     question: 'Which pair of basic op-amp circuits BOTH have an ideal output impedance of $Z_{out} = \\infty$ (behaving as current sources)?',
@@ -498,7 +513,7 @@ export const LAB2_MCQS: McqQuestion[] = [
     explanation: 'Both circuits whose output is a controlled CURRENT—the V-to-I Converter ($\\infty/\\infty$) and Current Amplifier ($0/\\infty$)—have ideal $Z_{out} = \\infty$.',
   },
   {
-    id: 76,
+    id: 71,
     lab: 'Lab 2: Basic Circuits',
     topic: 'Impedance Matrix',
     question: 'Which pair of basic op-amp circuits BOTH have an ideal output impedance of $Z_{out} = 0\\ \\Omega$ (behaving as voltage sources)?',
@@ -512,7 +527,7 @@ export const LAB2_MCQS: McqQuestion[] = [
     explanation: 'Both circuits whose output is a controlled VOLTAGE—the Voltage Amplifier ($\\infty/0$) and I-to-V Converter ($0/0$)—have ideal $Z_{out} = 0$.',
   },
   {
-    id: 77,
+    id: 72,
     lab: 'Lab 2: Basic Circuits',
     topic: 'Grounded vs Floating Load',
     question: 'Across the four basic circuits of Experiment 33, which two circuits drive a GROUNDED load resistor $R_L$ (one end connected to ground)?',
@@ -523,10 +538,10 @@ export const LAB2_MCQS: McqQuestion[] = [
       D: 'I-to-V Converter and Current Amplifier',
     },
     correct: 'C',
-    explanation: 'In Figs. 33-1 and 33-3, the Voltage Amplifier and I-to-V Converter both drive a grounded load $R_L$, whereas the V-to-I Converter (Fig. 33-2) and Current Amplifier (Fig. 33-4) drive a floating load in the feedback loop.',
+    explanation: 'The Voltage Amplifier and I-to-V Converter both drive a grounded load $R_L$, whereas the V-to-I Converter and Current Amplifier drive a floating load in the feedback loop.',
   },
   {
-    id: 78,
+    id: 73,
     lab: 'Lab 2: Basic Circuits',
     topic: 'Circuit Identification',
     question: 'A circuit has the input applied to the inverting ($-$) terminal through no series resistor, the noninverting ($+$) terminal grounded, and a single feedback resistor $R$ from output to pin 2. Which circuit is this?',
@@ -537,13 +552,13 @@ export const LAB2_MCQS: McqQuestion[] = [
       D: 'Current-to-Voltage Converter',
     },
     correct: 'D',
-    explanation: 'This is Fig. 33-3, the Current-to-Voltage (I-to-V) converter: pin 3 grounded, input current fed directly into virtual ground pin 2, and feedback resistor $R$ setting $v_{out} = R \\times i_{in}$.',
+    explanation: 'This is the Current-to-Voltage (I-to-V) converter: pin 3 grounded, input current fed directly into virtual ground pin 2, and feedback resistor $R$ setting $v_{out} = R \\times i_{in}$.',
   },
   {
-    id: 79,
+    id: 74,
     lab: 'Lab 2: Basic Circuits',
     topic: 'Lab Measurement Check',
-    question: 'In the current-amplifier test circuit (Fig. 33-7), if $i_{in} = 0.6\\text{ mA}$ with $R_2 = 10\\text{ k}\\Omega$ and $R_1 = 1\\text{ k}\\Omega$, what is the theoretical output current $i_{out}$?',
+    question: 'In a current amplifier with $R_2 = 10\\text{ k}\\Omega$ and $R_1 = 1\\text{ k}\\Omega$, if $i_{in} = 0.6\\text{ mA}$, what is the theoretical output current $i_{out}$?',
     options: {
       A: '$6.0\\text{ mA}$',
       B: '$6.6\\text{ mA}$',
@@ -554,7 +569,7 @@ export const LAB2_MCQS: McqQuestion[] = [
     explanation: 'With $A_i = 1 + 10\\text{ k}\\Omega / 1\\text{ k}\\Omega = 11$, the theoretical output current is $i_{out} = 11 \\times 0.6\\text{ mA} = 6.6\\text{ mA}$ (well within the 741’s $\\sim 25\\text{ mA}$ limit).',
   },
   {
-    id: 80,
+    id: 75,
     lab: 'Lab 2: Basic Circuits',
     topic: 'Impedance Summary',
     question: 'Match the circuit to its ideal $(Z_{in} / Z_{out})$ pair: which option is completely CORRECT?',

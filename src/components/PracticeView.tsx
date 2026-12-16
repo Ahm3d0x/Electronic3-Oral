@@ -16,6 +16,7 @@ import {
 import { LabFilter, McqQuestion, OptionLetter, StatusFilter } from '../types/mcq';
 import { findNextUnansweredIndex, PracticeStats } from '../utils/examEngine';
 import { MathText } from './MathText';
+import { FigurePreview } from './FigurePreview';
 
 interface PracticeViewProps {
   questions: McqQuestion[];
@@ -151,7 +152,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
             onClick={onClearFilters}
             className="mt-4 min-h-[42px] inline-flex items-center gap-2 rounded-lg bg-[#0F766E] px-4 py-2 text-sm font-medium text-white hover:bg-[#115E59] transition-colors"
           >
-            Show All 150 MCQs
+            Show All {stats.total} MCQs
           </button>
         </div>
       </div>
@@ -173,14 +174,14 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
   return (
     <div className="mx-auto flex w-full max-w-3xl flex-col px-3 sm:px-6 pt-2 pb-2">
       {/* Compact Single-Line Status & Quick Actions Strip */}
-      <div className="flex items-center justify-between gap-2 pb-2">
-        <div className="flex items-center gap-1.5 sm:gap-2 text-xs text-[#475569] min-w-0 truncate">
+      <div className="flex items-center justify-between gap-1.5 sm:gap-2 pb-2">
+        <div className="flex items-center gap-1 sm:gap-2 text-[11.5px] sm:text-xs text-[#475569] min-w-0">
           <span className="font-mono font-semibold text-[#1E293B] tabular-nums whitespace-nowrap">
-            {safeIndex + 1} / {questions.length}
+            {safeIndex + 1}<span className="hidden sm:inline"> </span>/<span className="hidden sm:inline"> </span>{questions.length}
           </span>
           <span aria-hidden="true">·</span>
           <span className="font-mono tabular-nums whitespace-nowrap">
-            Score {stats.correct}/{stats.answered}
+            <span className="hidden sm:inline">Score </span>{stats.correct}/{stats.answered}
           </span>
           <span aria-hidden="true">·</span>
           <span className="font-mono tabular-nums whitespace-nowrap text-[#0F766E] font-medium">
@@ -188,14 +189,14 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
           </span>
         </div>
 
-        <div className="flex items-center gap-1.5 shrink-0">
+        <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
           {/* One-Tap Missed Questions Review Toggle */}
           {!isRetrySession && stats.incorrect > 0 && (
             <button
               type="button"
               onClick={onToggleIncorrectFilter}
               aria-pressed={statusFilter === 'incorrect'}
-              className={`min-h-[36px] inline-flex items-center gap-1 rounded-lg border px-2 sm:px-2.5 py-1 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
+              className={`min-h-[34px] sm:min-h-[36px] inline-flex items-center gap-1 rounded-lg border px-1.5 sm:px-2.5 py-1 text-[11px] sm:text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
                 statusFilter === 'incorrect'
                   ? 'border-[#E11D48] bg-[#FFF1F2] text-[#BE123C]'
                   : 'border-[#FECDD3] bg-white text-[#E11D48] hover:bg-[#FFF1F2]'
@@ -211,7 +212,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
             onClick={() => onToggleBookmark(currentQuestion.id)}
             aria-label={isBookmarked ? `Remove bookmark for question ${currentQuestion.id}` : `Bookmark question ${currentQuestion.id}`}
             aria-pressed={isBookmarked}
-            className={`flex h-9 w-9 items-center justify-center rounded-lg border transition-colors ${
+            className={`flex h-[34px] w-[34px] sm:h-9 sm:w-9 items-center justify-center rounded-lg border transition-colors ${
               isBookmarked
                 ? 'border-[#0F766E] bg-[#F0FDFA] text-[#0F766E]'
                 : 'border-[#E6E2D8] bg-white text-[#475569] hover:border-[#CBD5E1] hover:text-[#1E293B]'
@@ -223,7 +224,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
           <button
             type="button"
             onClick={onOpenFilters}
-            className={`min-h-[36px] inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
+            className={`min-h-[34px] sm:min-h-[36px] inline-flex items-center gap-1 sm:gap-1.5 rounded-lg border px-2 sm:px-2.5 py-1 sm:py-1.5 text-[11px] sm:text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
               activeFilterCount > 0
                 ? 'border-[#0F766E] bg-[#F0FDFA] text-[#0F766E]'
                 : 'border-[#E6E2D8] bg-white text-[#1E293B] hover:border-[#0F766E] hover:bg-[#F0FDFA]'
@@ -272,7 +273,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
             onClick={onExitRetrySession}
             className="inline-flex items-center gap-1 rounded-md border border-[#0F766E]/30 bg-white px-2.5 py-1 text-xs font-semibold text-[#0F766E] hover:bg-[#CCFBF1]/40 transition-colors whitespace-nowrap shrink-0"
           >
-            <span>Back to All 150</span>
+            <span>Back to All {stats.total}</span>
           </button>
         </div>
       )}
@@ -292,9 +293,17 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
         </div>
 
         {/* Question Stem */}
-        <h1 className="text-[14.5px] sm:text-[17px] font-medium leading-snug sm:leading-relaxed text-[#1E293B] mb-3 sm:mb-4">
+        <h1 className="text-[14.5px] sm:text-[17px] font-medium leading-snug sm:leading-relaxed text-[#1E293B] mb-2.5 sm:mb-3.5">
           <MathText text={currentQuestion.question} />
         </h1>
+
+        {/* Optional Lab Figure Schematic / Waveform */}
+        {currentQuestion.figure && (
+          <FigurePreview
+            src={currentQuestion.figure}
+            caption={currentQuestion.figureCaption}
+          />
+        )}
 
         {/* 4 Multiple-Choice Options */}
         <div className="space-y-2 sm:space-y-2.5" role="radiogroup" aria-label={`Options for question ${currentQuestion.id}`}>

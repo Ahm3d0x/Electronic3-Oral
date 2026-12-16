@@ -1,5 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
 import { MCQS, MCQ_BY_ID, LAB_CATEGORIES } from '../data/mcqs';
 import { MOCK_EXAMS } from '../data/mockExams';
 import {
@@ -36,13 +38,15 @@ function countLetters(letters: OptionLetter[]): Record<OptionLetter, number> {
   return counts;
 }
 
-test('MCQ bank has exactly 150 unique, well-formed questions across the 4 labs', () => {
-  assert.equal(MCQS.length, 150);
+test('Curated MCQ bank has 137 unique, strictly lab-grounded questions with valid figure assets', () => {
+  assert.equal(MCQS.length, 137);
 
   const ids = new Set(MCQS.map((q) => q.id));
-  assert.equal(ids.size, 150);
+  assert.equal(ids.size, 137);
 
   const byLab: Record<string, number> = {};
+  let figureCount = 0;
+
   for (const q of MCQS) {
     byLab[q.lab] = (byLab[q.lab] ?? 0) + 1;
     assert.ok(q.question.trim().length > 10, `Q${q.id} question text too short`);
@@ -50,25 +54,58 @@ test('MCQ bank has exactly 150 unique, well-formed questions across the 4 labs',
     for (const letter of ['A', 'B', 'C', 'D'] as OptionLetter[]) {
       assert.ok(q.options[letter].trim().length > 0, `Q${q.id} option ${letter} is empty`);
     }
-    // Verify no professor/doctor names appear anywhere in the bank
+
+    // Verify no professor/doctor names or rote handout-quote trivia remain
     const blob = `${q.question} ${q.explanation} ${q.trapNote ?? ''} ${Object.values(q.options).join(' ')}`;
     assert.equal(/\b(dr\.|prof\.|professor|doctor)\b/i.test(blob), false, `Q${q.id} contains forbidden title`);
+    assert.equal(
+      /quoted.*handout|worst-case maximum|materials required list/i.test(q.question),
+      false,
+      `Q${q.id} looks like rote handout-quote trivia`
+    );
+
+    if (q.figure) {
+      figureCount += 1;
+      const diskPath = path.resolve(process.cwd(), 'public', q.figure.replace(/^\//, ''));
+      assert.equal(fs.existsSync(diskPath), true, `Missing figure file for Q${q.id}: ${diskPath}`);
+      assert.ok(q.figureCaption && q.figureCaption.trim().length > 3, `Q${q.id} missing figureCaption`);
+    } else {
+      assert.equal(
+        /\bFig\.|diagram above|schematic above|figure above/i.test(q.question),
+        false,
+        `Non-figure Q${q.id} references a figure`
+      );
+    }
   }
 
-  assert.equal(byLab['Lab 1: Characteristics'], 40);
+  assert.equal(figureCount, 26, `Expected exactly 26 figure-dependent questions, got ${figureCount}`);
+  assert.equal(byLab['Lab 1: Characteristics'], 35);
   assert.equal(byLab['Lab 2: Basic Circuits'], 40);
-  assert.equal(byLab['Lab 3: Nonlinear'], 45);
-  assert.equal(byLab['Simulations & Traps'], 25);
+  assert.equal(byLab['Lab 3: Nonlinear'], 42);
+  assert.equal(byLab['Simulations & Traps'], 20);
+
+  // Verify every unique MCQ figure is covered in public/sw.js persistent cache list
+  const swPath = path.resolve(process.cwd(), 'public', 'sw.js');
+  assert.equal(fs.existsSync(swPath), true, 'Missing public/sw.js');
+  const swSource = fs.readFileSync(swPath, 'utf8');
+  const uniqueFigures = new Set(MCQS.flatMap((q) => (q.figure ? [q.figure] : [])));
+  for (const figUrl of uniqueFigures) {
+    assert.equal(
+      swSource.includes(`'${figUrl}'`),
+      true,
+      `Figure ${figUrl} is missing from public/sw.js FIGURE_URLS`
+    );
+  }
 });
 
-test('Strict answer distribution: balanced overall (37-38 each), balanced per lab, no 3-in-a-row', () => {
+test('Strict answer distribution: balanced overall (34-35 each), balanced per lab, no 3-in-a-row', () => {
   const allLetters = MCQS.map((q) => q.correct);
   const globalCounts = countLetters(allLetters);
 
   for (const letter of ['A', 'B', 'C', 'D'] as OptionLetter[]) {
     assert.ok(
-      globalCounts[letter] >= 37 && globalCounts[letter] <= 38,
-      `Global count for ${letter} is ${globalCounts[letter]}, expected 37 or 38`
+      globalCounts[letter] >= 34 && globalCounts[letter] <= 35,
+      `Global count for ${letter} is ${globalCounts[letter]}, expected 34 or 35`
     );
   }
 
@@ -127,7 +164,7 @@ test('Practice stats, filtering, shuffle, timer formatting, and exam grading wor
   };
 
   const stats = computePracticeStats(MCQS, answers);
-  assert.equal(stats.total, 150);
+  assert.equal(stats.total, 137);
   assert.equal(stats.answered, 2);
   assert.equal(stats.correct, 1);
   assert.equal(stats.incorrect, 1);

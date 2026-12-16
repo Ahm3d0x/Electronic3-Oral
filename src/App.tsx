@@ -17,8 +17,8 @@ import { CheatSheetView } from './components/CheatSheetView';
 import { FilterDrawer } from './components/FilterDrawer';
 import { ConfirmModal } from './components/ConfirmModal';
 
-const PRACTICE_STORAGE_KEY = 'opamp_lab_mcq_practice_v1';
-const EXAMS_STORAGE_KEY = 'opamp_lab_mcq_exams_v1';
+const PRACTICE_STORAGE_KEY = 'opamp_lab_mcq_practice_v2';
+const EXAMS_STORAGE_KEY = 'opamp_lab_mcq_exams_v2';
 
 const DEFAULT_PRACTICE_STATE: PracticeState = {
   answers: {},
@@ -38,7 +38,7 @@ const DEFAULT_EXAM_HISTORY: MockExamHistory = {
 };
 
 const TABS: { id: AppTab; label: string; shortLabel: string }[] = [
-  { id: 'practice', label: 'Practice (150 MCQs)', shortLabel: 'Practice (150)' },
+  { id: 'practice', label: `Practice (${MCQS.length} MCQs)`, shortLabel: `Practice (${MCQS.length})` },
   { id: 'exams', label: 'Mock Exams (5)', shortLabel: 'Mock Exams (5)' },
   { id: 'cheatsheet', label: 'Cheat-Sheet', shortLabel: 'Cheat-Sheet' },
 ];
@@ -250,7 +250,7 @@ export default function App() {
             {/* Right Action: Compact Reset Button */}
             <div className="flex items-center gap-2.5 shrink-0">
               <span className="hidden lg:inline-block font-mono text-xs text-[#475569] tabular-nums whitespace-nowrap">
-                {practiceStats.answered}/150 done
+                {practiceStats.answered}/{practiceStats.total} done
               </span>
               <button
                 type="button"

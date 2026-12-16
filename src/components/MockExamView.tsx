@@ -20,6 +20,7 @@ import { MCQ_BY_ID } from '../data/mcqs';
 import { createInitialAttempt, formatTimer, gradeMockExam } from '../utils/examEngine';
 import { MathText } from './MathText';
 import { ConfirmModal } from './ConfirmModal';
+import { FigurePreview } from './FigurePreview';
 
 interface MockExamViewProps {
   history: MockExamHistory;
@@ -327,9 +328,13 @@ export const MockExamView: React.FC<MockExamViewProps> = ({ history, onUpdateHis
                 </span>
               </div>
 
-              <h1 className="text-[14.5px] sm:text-[17px] font-medium leading-snug sm:leading-relaxed text-[#1E293B] mb-3 sm:mb-4">
+              <h1 className="text-[14.5px] sm:text-[17px] font-medium leading-snug sm:leading-relaxed text-[#1E293B] mb-2.5 sm:mb-3.5">
                 <MathText text={currentQ.question} />
               </h1>
+
+              {currentQ.figure && (
+                <FigurePreview src={currentQ.figure} caption={currentQ.figureCaption} />
+              )}
 
               <div className="space-y-2 sm:space-y-2.5" role="radiogroup" aria-label={`Exam Question ${safeIdx + 1}`}>
                 {OPTION_LETTERS.map((letter) => {
@@ -613,9 +618,17 @@ export const MockExamView: React.FC<MockExamViewProps> = ({ history, onUpdateHis
                     )}
                   </div>
 
-                  <p className="text-sm sm:text-[15px] font-medium text-[#1E293B] leading-snug mb-3">
+                  <p className="text-sm sm:text-[15px] font-medium text-[#1E293B] leading-snug mb-2.5">
                     <MathText text={question.question} />
                   </p>
+
+                  {question.figure && (
+                    <FigurePreview
+                      src={question.figure}
+                      caption={question.figureCaption}
+                      compact
+                    />
+                  )}
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     {OPTION_LETTERS.map((letter) => {

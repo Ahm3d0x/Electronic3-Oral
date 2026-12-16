@@ -162,7 +162,7 @@ export const FilterDrawer: React.FC<FilterDrawerProps> = ({
                         : 'border-[#E6E2D8] bg-white text-[#1E293B] hover:bg-[#FAF8F5]'
                     }`}
                   >
-                    <span className="truncate">{lab === 'All' ? 'All Labs (150 MCQs)' : lab}</span>
+                    <span className="truncate">{lab === 'All' ? `All Labs (${stats.total} MCQs)` : lab}</span>
                     {active && <span className="text-xs font-semibold shrink-0 ml-2">Active</span>}
                   </button>
                 );
