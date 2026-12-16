@@ -55,9 +55,10 @@ test('Curated MCQ bank has 137 unique, strictly lab-grounded questions with vali
       assert.ok(q.options[letter].trim().length > 0, `Q${q.id} option ${letter} is empty`);
     }
 
-    // Verify no professor/doctor names or rote handout-quote trivia remain
+    // Verify no professor/doctor names, rote handout-quote trivia, or raw "Experiment 31/33/34" labels remain
     const blob = `${q.question} ${q.explanation} ${q.trapNote ?? ''} ${Object.values(q.options).join(' ')}`;
     assert.equal(/\b(dr\.|prof\.|professor|doctor)\b/i.test(blob), false, `Q${q.id} contains forbidden title`);
+    assert.equal(/\bexperiment\s*\d+/i.test(blob), false, `Q${q.id} contains raw "Experiment N" label instead of Lab number`);
     assert.equal(
       /quoted.*handout|worst-case maximum|materials required list/i.test(q.question),
       false,

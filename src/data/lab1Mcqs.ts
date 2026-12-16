@@ -216,7 +216,7 @@ export const LAB1_MCQS: McqQuestion[] = [
     id: 15,
     lab: 'Lab 1: Characteristics',
     topic: 'Input Bias Current',
-    question: 'In the Experiment 31 bias-current test setup, what is the function of the $100\\text{ k}\\Omega$ resistor and $10\\ \\mu\\text{F}$ capacitor filter placed before the oscilloscope DC input?',
+    question: 'In the Lab 1 bias-current test setup, what is the function of the $100\\text{ k}\\Omega$ resistor and $10\\ \\mu\\text{F}$ capacitor filter placed before the oscilloscope DC input?',
     options: {
       A: 'It amplifies the AC signal by a factor of $1000$',
       B: 'It transmits the DC voltage while blocking AC ripple and noise',
@@ -302,7 +302,7 @@ export const LAB1_MCQS: McqQuestion[] = [
     id: 21,
     lab: 'Lab 1: Characteristics',
     topic: 'Offset Nulling',
-    question: 'How is output offset voltage nulled to $0\\text{ V}$ on a 741 op amp in Experiment 31?',
+    question: 'How is output offset voltage nulled to $0\\text{ V}$ on a 741 op amp in Lab 1?',
     options: {
       A: 'By connecting a $100\\ \\mu\\text{F}$ capacitor between pins 2 and 3',
       B: 'By connecting a $1\\text{ k}\\Omega$ potentiometer between pin 6 and pin 8',

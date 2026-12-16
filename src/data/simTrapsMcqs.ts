@@ -249,7 +249,7 @@ export const SIM_TRAPS_MCQS: McqQuestion[] = [
     id: 135,
     lab: 'Simulations & Traps',
     topic: 'Common MCQ Trap — Instrument Mapping',
-    question: 'Which pair correctly maps the two electronic instrument applications from Experiment 33?',
+    question: 'Which pair correctly maps the two electronic instrument applications from Lab 2?',
     options: {
       A: 'Electronic Voltmeter = V-to-I converter ($Z_{in} = \\infty$); Electronic Ammeter = I-to-V converter ($Z_{in} = 0$)',
       B: 'Electronic Voltmeter = I-to-V converter ($Z_{in} = 0$); Electronic Ammeter = V-to-I converter ($Z_{in} = \\infty$)',

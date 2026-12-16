@@ -33,7 +33,7 @@ export const LAB3_MCQS: McqQuestion[] = [
       D: 'It provides buffering action that eliminates source- and load-loading effects',
     },
     correct: 'D',
-    explanation: 'As noted in Experiment 34, the buffering action of the op amp eliminates the effects of source and load resistances on diode circuits.',
+    explanation: 'As noted in Lab 3, the buffering action of the op amp eliminates the effects of source and load resistances on diode circuits.',
   },
   {
     id: 78,
@@ -47,7 +47,7 @@ export const LAB3_MCQS: McqQuestion[] = [
       D: '$700\\ \\mu\\text{V}$',
     },
     correct: 'C',
-    explanation: 'From Eq. (34-1), $V_{in(\\text{on})} = \\dfrac{0.7\\text{ V}}{100{,}000} = 7\\ \\mu\\text{V}$. The op amp reduces the effective offset by a factor of $A_{OL}$.',
+    explanation: 'From the Lab 3 active-diode turn-on formula, $V_{in(\\text{on})} = \\dfrac{0.7\\text{ V}}{100{,}000} = 7\\ \\mu\\text{V}$. The op amp reduces the effective offset by a factor of $A_{OL}$.',
   },
   {
     id: 79,
@@ -129,7 +129,7 @@ export const LAB3_MCQS: McqQuestion[] = [
     id: 84,
     lab: 'Lab 3: Nonlinear',
     topic: 'Go-No-Go Detector',
-    question: 'Why is the comparator indicator circuit of Experiment 34 called a "go–no-go detector"?',
+    question: 'Why is the comparator indicator circuit in Lab 3 called a "go–no-go detector"?',
     options: {
       A: 'It compares an input against a reference and produces only two saturated LED states showing whether the input is above ("go") or below ("no go") the threshold',
       B: 'It amplifies small AC signals linearly with a gain of $10$',
@@ -248,7 +248,7 @@ export const LAB3_MCQS: McqQuestion[] = [
     id: 92,
     lab: 'Lab 3: Nonlinear',
     topic: 'Active Half-Wave Rectifier',
-    question: 'In Experiment 34, how can the active half-wave rectifier be adapted to measure sinusoidal voltages in the millivolt region as rms millivolts?',
+    question: 'In Lab 3, how can the active half-wave rectifier be adapted to measure sinusoidal voltages in the millivolt region as rms millivolts?',
     options: {
       A: 'By removing the load resistor $R_L$ completely',
       B: 'By adding a milliammeter in series with $R_L$ and calibrating the meter with the proper value of $R_L$',
@@ -270,7 +270,7 @@ export const LAB3_MCQS: McqQuestion[] = [
       D: 'A capacitor ($100\\ \\mu\\text{F}$) connected in parallel across the load resistor $R_L$',
     },
     correct: 'D',
-    explanation: 'An active peak detector is formed simply by connecting a capacitor ($100\\ \\mu\\text{F}$ in Experiment 34) in parallel across the load resistor of the active half-wave rectifier.',
+    explanation: 'An active peak detector is formed simply by connecting a capacitor ($100\\ \\mu\\text{F}$ in Lab 3) in parallel across the load resistor of the active half-wave rectifier.',
   },
   {
     id: 94,
@@ -526,7 +526,7 @@ export const LAB3_MCQS: McqQuestion[] = [
     id: 111,
     lab: 'Lab 3: Nonlinear',
     topic: 'Nonlinear Circuit Comparison',
-    question: 'Which nonlinear circuit in Experiment 34 has NO feedback path (operates completely open-loop)?',
+    question: 'Which nonlinear circuit in Lab 3 has NO feedback path (operates completely open-loop)?',
     options: {
       A: 'Comparator (Go–No-Go detector)',
       B: 'Active half-wave rectifier',

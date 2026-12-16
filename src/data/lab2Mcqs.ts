@@ -67,7 +67,7 @@ export const LAB2_MCQS: McqQuestion[] = [
     id: 40,
     lab: 'Lab 2: Basic Circuits',
     topic: 'Negative Feedback Topologies',
-    question: 'How many basic negative-feedback op-amp circuit types are covered in Experiment 33, and what distinguishes them?',
+    question: 'How many basic negative-feedback op-amp circuit types are covered in Lab 2, and what distinguishes them?',
     options: {
       A: 'Two types, distinguished only by power supply voltage',
       B: 'Three types, all having identical input and output impedances',
@@ -75,7 +75,7 @@ export const LAB2_MCQS: McqQuestion[] = [
       D: 'Five types, all operating open-loop without feedback',
     },
     correct: 'C',
-    explanation: 'Experiment 33 covers four basic negative-feedback configurations (Voltage Amplifier, V-to-I Converter, I-to-V Converter, and Current Amplifier) with different effects on $Z_{in}$ and $Z_{out}$.',
+    explanation: 'Lab 2 covers four basic negative-feedback configurations (Voltage Amplifier, V-to-I Converter, I-to-V Converter, and Current Amplifier) with different effects on $Z_{in}$ and $Z_{out}$.',
   },
   {
     id: 41,
@@ -140,7 +140,7 @@ export const LAB2_MCQS: McqQuestion[] = [
     id: 45,
     lab: 'Lab 2: Basic Circuits',
     topic: 'Voltage Amplifier',
-    question: 'According to Experiment 33, under what condition does a practical 741 noninverting voltage amplifier approach ideal impedances ($Z_{in}$ in megohms, $Z_{out}$ in fractions of an ohm)?',
+    question: 'In Lab 2, under what condition does a practical 741 noninverting voltage amplifier approach ideal impedances ($Z_{in}$ in megohms, $Z_{out}$ in fractions of an ohm)?',
     options: {
       A: 'When $R_L < 10\\ \\Omega$',
       B: 'When $A_{CL} > A_{OL}$',
@@ -148,7 +148,7 @@ export const LAB2_MCQS: McqQuestion[] = [
       D: 'When the ratio $A_{OL} / A_{CL}$ is greater than $1000$',
     },
     correct: 'D',
-    explanation: 'Experiment 33 notes that with a 741, if $A_{OL} / A_{CL} > 1000$, the input impedance reaches megohms and the output impedance drops to fractions of an ohm.',
+    explanation: 'Lab 2 notes that with a 741, if $A_{OL} / A_{CL} > 1000$, the input impedance reaches megohms and the output impedance drops to fractions of an ohm.',
   },
   {
     id: 46,
@@ -226,7 +226,7 @@ export const LAB2_MCQS: McqQuestion[] = [
     id: 51,
     lab: 'Lab 2: Basic Circuits',
     topic: 'Electronic Voltmeter',
-    question: 'What is the primary practical application of the V-to-I converter highlighted in Experiment 33, and what is its outstanding advantage?',
+    question: 'What is the primary practical application of the V-to-I converter highlighted in Lab 2, and what is its outstanding advantage?',
     options: {
       A: 'Electronic ammeter; near-zero input impedance avoids disturbing series current',
       B: 'Electronic voltmeter; extremely high input impedance prevents loading the measured circuit',
@@ -262,7 +262,7 @@ export const LAB2_MCQS: McqQuestion[] = [
       D: '$20\\text{ mA}$',
     },
     correct: 'B',
-    explanation: 'Using $i_{out} = v_{in} / R = 2\\text{ V} / 1\\text{ k}\\Omega = 2\\text{ mA}$ (direct example from Experiment 33).',
+    explanation: 'Using $i_{out} = v_{in} / R = 2\\text{ V} / 1\\text{ k}\\Omega = 2\\text{ mA}$ (direct example from Lab 2).',
   },
   {
     id: 54,
@@ -530,7 +530,7 @@ export const LAB2_MCQS: McqQuestion[] = [
     id: 72,
     lab: 'Lab 2: Basic Circuits',
     topic: 'Grounded vs Floating Load',
-    question: 'Across the four basic circuits of Experiment 33, which two circuits drive a GROUNDED load resistor $R_L$ (one end connected to ground)?',
+    question: 'Across the four basic circuits in Lab 2, which two circuits drive a GROUNDED load resistor $R_L$ (one end connected to ground)?',
     options: {
       A: 'V-to-I Converter and Current Amplifier',
       B: 'Voltage Amplifier and V-to-I Converter',
@@ -580,6 +580,6 @@ export const LAB2_MCQS: McqQuestion[] = [
       D: 'Voltage Amp ($\\infty/0$), V-to-I ($0/0$), I-to-V ($\\infty/\\infty$), Current Amp ($0/\\infty$)',
     },
     correct: 'A',
-    explanation: 'The must-memorize table from Experiment 33: Voltage Amp $= \\infty/0$, V-to-I $= \\infty/\\infty$, I-to-V $= 0/0$, Current Amp $= 0/\\infty$.',
+    explanation: 'The must-memorize table from Lab 2: Voltage Amp $= \\infty/0$, V-to-I $= \\infty/\\infty$, I-to-V $= 0/0$, Current Amp $= 0/\\infty$.',
   },
 ];
