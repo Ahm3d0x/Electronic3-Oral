@@ -331,8 +331,18 @@ export default function App() {
       </main>
 
       {/* Subtle Compact Footer */}
-      <footer className="py-1.5 text-center text-[11px] text-[#94A3B8]">
-        <span>© 2026 Electronics 3 · Oral &amp; Lab Prep</span>
+      <footer className="border-t border-[#E6E2D8] py-2.5 text-center text-xs text-[#475569]">
+        <span>
+          © 2026 · Made by{' '}
+          <a
+            href="https://github.com/Ahm3d0x"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-medium text-[#0F766E] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E] rounded-sm"
+          >
+            Ahmed Attia
+          </a>
+        </span>
       </footer>
 
       {/* Practice Filter Drawer */}
